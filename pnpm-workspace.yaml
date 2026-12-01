@@ -1,0 +1,4 @@
+minimumReleaseAge: 30240 # 21 days in minutes
+overrides:
+  adventofcode: link:.
+  "parse5@^8.1.1": "8.1.0"

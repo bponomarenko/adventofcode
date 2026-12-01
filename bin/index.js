@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 import { setTimeout } from 'timers/promises';
+import { createInterface } from 'readline';
 import chalk from 'chalk';
-import prompt from 'prompt';
-import chokidar from 'chokidar';
+import { watch as watchFiles } from 'chokidar';
 import { execaNode } from 'execa';
 import { program, Option } from 'commander';
 import throttle from 'lodash/throttle.js';
@@ -14,11 +14,6 @@ import { submitAnswer } from '../lib/answers.js';
 import { readInput, getYearPath, logError } from '../lib/utils.js';
 import getLeaderboardPosition from '../lib/leaderboard.js';
 
-// zero-width whitespace character
-const zwws = '​';
-
-prompt.delimiter = zwws;
-prompt.message = chalk.gray.dim('>');
 process.noDeprecation = true;
 
 const withDayAndYear = command => command
@@ -33,7 +28,6 @@ const runCommand = async ({ name, args }) => {
   abortController?.abort();
 
   try {
-    let response;
     abortController = new AbortController();
     runningProcess = execaNode(`./lib/${name}.js`, args, {
       cancelSignal: abortController.signal,
@@ -41,10 +35,10 @@ const runCommand = async ({ name, args }) => {
       stdout: process.stdout,
       nodeOptions: ['--no-deprecation'],
       timeout: 3600000, // 10m
-    }).on('message', msg => { response = msg; }); // Actual response would be sent as a message
+    });
 
-    await runningProcess;
-    return response;
+    const { ipcOutput } = await runningProcess;
+    return ipcOutput.at(-1);
   } catch (error) {
     if (error.signal === 'SIGTERM') {
       // Ignore those, we just cancelled sub-process
@@ -67,6 +61,7 @@ const watchAndRunCommand = ({ name, onResult, onCommand, args }) => {
   console.log(chalk.gray.dim(`Starting in the watch mode ${getLogMeta(...args)}`));
 
   let watcher;
+  let commandPrompt;
 
   const run = async () => {
     try {
@@ -90,37 +85,36 @@ const watchAndRunCommand = ({ name, onResult, onCommand, args }) => {
     await run();
     if (path) {
       // Bring back command prompt after console being cleared
-      process.stdout.write(`${prompt.message} `);
+      commandPrompt?.prompt(true);
     }
   };
 
   const readCmd = async () => {
     try {
       // Read for additional commands from the command line
-      const { cmd } = await prompt.get([{ name: 'cmd', message: zwws }]);
-      let doRestart = await onCommand?.(cmd, args) || cmd === 'r' || cmd === 'c';
+      for await (const cmd of commandPrompt) {
+        let doRestart = await onCommand?.(cmd, args) || cmd === 'r' || cmd === 'c';
 
-      if (cmd === 'c') {
-        args[2] = args[2] === 1 ? 2 : 1;
-      }
+        if (cmd === 'c') {
+          args[2] = args[2] === 1 ? 2 : 1;
+        }
 
-      if (doRestart) {
-        await restart();
+        if (doRestart) {
+          await restart();
+        }
+        commandPrompt.prompt();
       }
     } catch (error) {
       process.emit('SIGINT');
-      return;
     }
-    readCmd();
   };
 
   const throttledRestart = throttle(restart, 100);
   // Start watching project files
-  watcher = chokidar
-    .watch(['lib/', 'puzzles/utils/', getYearPath(args[0])], {
-      ignoreInitial: true,
-      awaitWriteFinish: { stabilityThreshold: 100 },
-    })
+  watcher = watchFiles(['lib/', 'puzzles/utils/', getYearPath(args[0])], {
+    ignoreInitial: true,
+    awaitWriteFinish: { stabilityThreshold: 100 },
+  })
     .on('add', throttledRestart)
     .on('change', throttledRestart)
     .on('unlink', throttledRestart)
@@ -130,12 +124,19 @@ const watchAndRunCommand = ({ name, onResult, onCommand, args }) => {
       await run();
 
       // And start reading for additional commands
-      prompt.start({ noHandleSIGINT: true });
+      commandPrompt = createInterface({
+        input: process.stdin,
+        output: process.stdout,
+        prompt: `${chalk.gray.dim('>')} `,
+      });
+      commandPrompt.on('SIGINT', () => process.emit('SIGINT'));
+      commandPrompt.on('close', () => process.emit('SIGINT'));
+      commandPrompt.prompt();
       readCmd();
     });
 
-  process.on('SIGINT', () => {
-    prompt.stop();
+  process.once('SIGINT', () => {
+    commandPrompt?.close();
     abortController?.abort();
     watcher.close();
   });

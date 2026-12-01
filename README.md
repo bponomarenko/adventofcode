@@ -20,6 +20,8 @@ You can check all possible options and configurations for the `aoc` CLI by runni
 
 ### Setup
 
+Requires Node.js 22.22.2+, 24.15.0+, or 26+ (the versions supported by jsdom). Node.js 24 LTS is recommended.
+
 1. Run `npm install` to install project dependencies.
 1. Run `npm link` to add project's bin folder to your user's path, so that you can run CLI by `aoc` name from terminal. Alternatively you'll be able to use CLI by running `node ./bin/index.js ...`.
 1. Configure AOC website session cookie (see Configuration section below).

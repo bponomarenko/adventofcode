@@ -109,7 +109,7 @@ const countActive2 = (dim, limits) => {
   return count;
 };
 
-// eslint-disable-next-line max-len
+// eslint-disable-next-line @stylistic/max-len
 const countActiveNeighbours2 = (dim, w, z, y, x) => countActive2(dim, [[w - 1, w + 2], [z - 1, z + 2], [y - 1, y + 2], [x - 1, x + 2]]) - (dim[w]?.[z]?.[y]?.[x] ? 1 : 0);
 
 const setValue2 = (dim, w, z, y, x, value) => {

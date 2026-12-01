@@ -34,7 +34,7 @@ export const part2 = input => {
       const yAsc = y2 > y1;
       // Get "inside" reactangular
       const insideRectLines = getRectLines([xAsc ? x1 + 1 : x1 - 1, yAsc ? y1 + 1 : y1 - 1], [xAsc ? x2 - 1 : x2 + 1, yAsc ? y2 - 1 : y2 + 1]);
-      // if there are any intersections with the "inside rect" - that means lines are definitely passign through, and not located on the edges 
+      // if there are any intersections with the "inside rect" - that means lines are definitely passign through, and not located on the edges
       hasIntersections = lines.some(line => insideRectLines.some(rectLine => get2dSegmentsIntersection(rectLine, line)));
     }
 

@@ -19,8 +19,8 @@ export const part2 = input => {
   const houses = new Set([coords.join(',')]);
 
   for (let i = 0, l = input.length; i < l; i += 2) {
-    coords = getRelativeCoord(...coords, dirMap[input[i]]);
-    coordsRobot = getRelativeCoord(...coordsRobot, dirMap[input[i + 1]]);
+    coords = getRelativeCoord(...coords, input[i]);
+    coordsRobot = getRelativeCoord(...coordsRobot, input[i + 1]);
     houses.add(coords.join(','));
     houses.add(coordsRobot.join(','));
   }

@@ -19,7 +19,9 @@ export const formatInput = input => {
 
 const combine = (reg, wires, gates, stack) => {
   const [r1, op, r2] = gates.get(reg);
+  // eslint-disable-next-line no-use-before-define -- circular reference
   const [s1, usedWires1] = getSignal(r1, wires, gates, stack) ?? [];
+  // eslint-disable-next-line no-use-before-define -- circular reference
   const [s2, usedWires2] = getSignal(r2, wires, gates, stack) ?? [];
   if (s1 == null || s2 == null) {
     return null;
@@ -33,6 +35,7 @@ const combine = (reg, wires, gates, stack) => {
     case 'XOR':
       return [s1 ^ s2, usedWires];
   }
+  return null;
 };
 
 const getSignal = (reg, wires, gates, stack = []) => {
@@ -51,12 +54,6 @@ const getSignal = (reg, wires, gates, stack = []) => {
 };
 
 export const part1 = ([wires, gates, out]) => parseInt(out.toReversed().map(reg => getSignal(reg, wires, gates)[0]).join(''), 2);
-
-// const swap = (gates, wire1, wire2) => {
-//   const gate = gates.get(wire1);
-//   gates.set(wire1, gates.get(wire2));
-//   gates.set(wire2, gate);
-// };
 
 const key = (name, i) => `${name}${String(i).padStart(2, '0')}`;
 
