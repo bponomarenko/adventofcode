@@ -12,8 +12,9 @@ Automation framework consists of CLI with the following commands:
   * press `s` to submit the answer
   * press `r` to re-run current solution
   * press `c` to toggle between part 1 and part 2
+  * press `q` to quit
 * 💾 `aoc test` adds test case to validate solution against
-* 🔌 `aoc validate` validates current solution against all configured test cases
+* 🔌 `aoc validate` validates current solution against all configured test cases. In the watch mode it supports `r`, `c` and `q` sub-commands, same as `aoc solve`
 * 🎁 `aoc easter-egg` would generate a link to the hidden text on the page (link would only work in the [Google Chrome v90+](https://blog.google/products/chrome/more-helpful-chrome-throughout-your-workday/))
 
 You can check all possible options and configurations for the `aoc` CLI by running `aoc -h`.

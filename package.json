@@ -12,6 +12,7 @@
     "aoc": "./bin/index.js"
   },
   "scripts": {
+    "aoc": "aoc",
     "lint": "eslint . --report-unused-disable-directives --fix"
   },
   "repository": {

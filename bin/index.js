@@ -93,6 +93,11 @@ const watchAndRunCommand = ({ name, onResult, onCommand, args }) => {
     try {
       // Read for additional commands from the command line
       for await (const cmd of commandPrompt) {
+        if (cmd === 'q') {
+          process.emit('SIGINT');
+          return;
+        }
+
         let doRestart = await onCommand?.(cmd, args) || cmd === 'r' || cmd === 'c';
 
         if (cmd === 'c') {
