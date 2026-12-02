@@ -5,8 +5,8 @@
     "cpus": 2
   },
   "onCreateCommand": {
-    "link": "npm link",
-    "dependencies": "npm install"
+    "link": "pnpm link",
+    "dependencies": "pnpm install"
   },
   "remoteEnv": {
     "NO_FILE_OPEN": "true",
