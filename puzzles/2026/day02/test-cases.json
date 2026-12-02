@@ -1,0 +1,42 @@
+[
+  {
+    "input": "obbvb",
+    "answer": "16",
+    "part": 1
+  },
+  {
+    "input": "roygbv",
+    "answer": "11",
+    "part": 1
+  },
+  {
+    "input": "vbgyor",
+    "answer": "30",
+    "part": 1
+  },
+  {
+    "input": "vvvvvv",
+    "answer": "35",
+    "part": 1
+  },
+  {
+    "input": "rybryb",
+    "answer": "32",
+    "part": 2
+  },
+  {
+    "input": "vrvbvg",
+    "answer": "33",
+    "part": 2
+  },
+  {
+    "input": "groovyyoyo",
+    "answer": "55",
+    "part": 2
+  },
+  {
+    "input": "roygbvroygbvroygbv",
+    "answer": "103",
+    "part": 2
+  }
+]
