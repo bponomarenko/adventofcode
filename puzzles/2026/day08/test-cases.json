@@ -1,0 +1,12 @@
+[
+  {
+    "input": "Seed: abcde\nPassword start: 60\nPassword length: 8",
+    "answer": "dceacbed",
+    "part": 1
+  },
+  {
+    "input": "Seed: abcde\nPassword start: 60\nPassword length: 8",
+    "answer": "edebcaac",
+    "part": 2
+  }
+]
