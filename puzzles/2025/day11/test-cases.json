@@ -1,0 +1,12 @@
+[
+  {
+    "input": "aaa: you hhh\nyou: bbb ccc\nbbb: ddd eee\nccc: ddd eee fff\nddd: ggg\neee: out\nfff: out\nggg: out\nhhh: ccc fff iii\niii: out",
+    "answer": "5",
+    "part": 1
+  },
+  {
+    "input": "svr: aaa bbb\naaa: fft\nfft: ccc\nbbb: tty\ntty: ccc\nccc: ddd eee\nddd: hub\nhub: fff\neee: dac\ndac: fff\nfff: ggg hhh\nggg: out\nhhh: out",
+    "answer": "2",
+    "part": 2
+  }
+]
