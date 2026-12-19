@@ -1,5 +1,4 @@
 import { getRelativeCoord } from '../../utils/grid.js';
-import { BinaryHeap } from '../../utils/binary-heap.js';
 
 export const formatInput = input => input.toGrid();
 
@@ -29,11 +28,16 @@ const right = new Set(['-', '7', 'J']);
 const top = new Set(['|', 'F', '7']);
 const bottom = new Set(['|', 'L', 'J']);
 
-const deduceConns = (adj, withDot) => {
+const deduceConns = (grid, x, y, withDot) => {
   const check = (opts, value) => {
     const cond = opts.has(value);
     return withDot ? cond || value === '.' : cond;
   };
+
+  const adj = Object.fromEntries(dirs.map(dir => {
+    const [xd, yd] = getRelativeCoord(x, y, dir);
+    return [dir, grid[yd]?.[xd]];
+  }));
 
   const conns = [];
   if (check(top, adj.n) && check(bottom, adj.s) && !left.has(adj.w) && !right.has(adj.e)) {
@@ -57,12 +61,7 @@ const deduceConns = (adj, withDot) => {
   return conns;
 };
 
-const getAdj = (grid, x, y) => Object.fromEntries(dirs.map(dir => {
-  const [xd, yd] = getRelativeCoord(x, y, dir);
-  return [dir, grid[yd]?.[xd]];
-}));
-
-const partialDeduce = grid => {
+const partialDeduce = (grid, log) => {
   let deduced;
   do {
     deduced = false;
@@ -74,15 +73,18 @@ const partialDeduce = grid => {
           continue;
         }
 
-        const adj = getAdj(grid, x, y);
-        let conns = deduceConns(adj);
+        let conns = deduceConns(grid, x, y);
+        if ((x === 7 && y === 0) || (x === 6 && y === 1)) log?.('A', x, y, conns)
         if (conns.length === 0) {
-          conns = deduceConns(adj, true);
+          conns = deduceConns(grid, x, y, true);
         }
+        if ((x === 7 && y === 0) || (x === 6 && y === 1)) log?.('B', x, y, conns)
 
         if (conns.length === 1) {
           grid[y][x] = conns[0];
           deduced = true;
+        } else if (conns.length === 0) {
+          throw new Error('impossible');
         }
       }
     }
@@ -109,47 +111,83 @@ const getNextDir = (dir, tile) => {
   }
 };
 
-const findLongestPath = (grid, start, finish) => {
+const hasLoops = (grid) => {
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.score, state => state.hash);
-  // queue.push({ pos: start, score: 0, hash: start.join('-') });
+  for (let y = 0; y < grid.height; y += 1) {
+    for (let x = 0; x < grid.width; x += 1) {
+      let tile = grid[y][x];
+      if (tile === '.' || tile === '#') {
+        continue;
+      }
 
-  while (queue.size) {
-    // 1. Get next state
-    const state = queue.pop();
+      let hash = `${x},${y}`;
+      if (visited.has(hash)) {
+        continue;
+      }
+      visited.add(hash);
 
-    //   // 2. Check if we got to the exit
-    //   if (state.pos === finish) {
-    //    return state.score;
-    //   }
-
-    //   // 3. Mark it as visited
-    //   visited.add(state.hash);
-
-  //   // 3. Find next states
-  //   for (...) {
-  //     const newPos = ...;
-  //     const hash = newPos.join('-');
-  //     if (visited.has(hash)) {
-  //       return;
-  //     }
-  //     const score = state.score + scoreChange;
-  //     if (queue.has({ hash })) {
-  //       const queuedItem = queue.get({ hash });
-  //       if (score < queuedItem.score) {
-  //         queuedItem.score = score;
-  //         queue.reposition(queuedItem);
-  //       }
-  //     } else {
-  //       queue.push({ pos: newPos, score, hash });
-  //     }
-  //   }
+      let dir = left.has(tile) ? 'e' : (top.has(tile) ? 's' : null);
+      if (!dir) {
+        continue;
+      }
+      let [dx, dy] = [x, y];
+      const path = new Set([hash])
+      while (tile !== '.' && tile !== '#') {
+        [dx, dy] = getRelativeCoord(dx, dy, dir);
+        hash = `${dx},${dy}`;
+        if (path.has(hash)) {
+          return true;
+        }
+        if (visited.has(hash)) {
+          break;
+        }
+        visited.add(hash)
+        path.add(hash)
+        tile = grid[dy][dx];
+        dir = getNextDir(dir, tile);
+      }
+    }
   }
-  return null;
+  return false;
+}
+
+const secondaryPartialDeduce = grid => {
+  let updated;
+  do {
+    if (updated) {
+      partialDeduce(grid);
+    }
+    updated = false;
+
+    for (let y = 0; y < grid.height; y += 1) {
+      for (let x = 0; x < grid.width; x += 1) {
+        const tile = grid[y][x];
+        if (tile !== '.') {
+          continue;
+        }
+
+        const conns = deduceConns(grid, x, y, true).filter(conn => {
+          const clone = grid.map(row => Array.from(row));
+          clone[y][x] = conn;
+          try {
+            partialDeduce(clone);
+            return !hasLoops(clone);
+          } catch (err) {
+            return false;
+          }
+        });
+        if (conns.length === 1) {
+          grid[y][x] = conns[0];
+          updated = true;
+        }
+      }
+    }
+  } while (updated);
 };
 
 export const part2 = input => {
   partialDeduce(input);
+  secondaryPartialDeduce(input);
 
   // full deduce
   const path = [{ x: 0, y: 0, dir: 'e' }];
@@ -164,7 +202,7 @@ export const part2 = input => {
     } else {
       const tile = input[ny][nx];
       if (tile === '.') {
-        const options = deduceConns(getAdj(input, nx, ny), true);
+        const options = deduceConns(input, nx, ny, true);
         if (options.length) {
           const option = options.pop();
           input[ny][nx] = option;

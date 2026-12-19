@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Solutions for \"Advent of code\" challenges",
   "type": "module",
+  "private": true,
   "files": [
     "bin",
     "lib",
