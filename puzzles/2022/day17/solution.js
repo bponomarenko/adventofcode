@@ -42,7 +42,7 @@ const playTetris = (jets, count) => {
     const hash = `${shapeN}|${jet}|${grid.join('\n')}`;
     const [prevI, prevTop, prevGridShift] = history.get(hash) ?? [];
     const forward = prevI ? i - prevI : 0;
-    if (forward > 0 && (i + forward < count)) {
+    if (forward > 0 && i + forward < count) {
       i += forward - 1;
       top += top - prevTop;
       gridShift += gridShift - prevGridShift;
@@ -55,7 +55,7 @@ const playTetris = (jets, count) => {
     pos = [7 - width - 2, top + 3];
 
     // Move the shape until it settles
-    for (; ;) {
+    for (;;) {
       // 1. try to push by the jet
       const x = pos[0] + jets[jet];
       if (x >= 0 && x + width < 8 && !overlap(shape, width, height, x, pos[1])) {

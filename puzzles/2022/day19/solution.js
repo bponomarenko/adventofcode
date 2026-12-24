@@ -1,15 +1,16 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const digits = line.match(/\d+/g);
-  return {
-    id: +digits[0],
-    costs: [
-      [+digits[1], 0, 0, 0],
-      [+digits[2], 0, 0, 0],
-      [+digits[3], +digits[4], 0, 0],
-      [+digits[5], 0, +digits[6], 0],
-    ],
-  };
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const digits = line.match(/\d+/g);
+    return {
+      id: +digits[0],
+      costs: [
+        [+digits[1], 0, 0, 0],
+        [+digits[2], 0, 0, 0],
+        [+digits[3], +digits[4], 0, 0],
+        [+digits[5], 0, +digits[6], 0],
+      ],
+    };
+  });
 
 const canBuildRobot = (resources, costs) => costs.every((cost, i) => cost <= resources[i]);
 const getProjectedMaxGeode = (time, resources) => resources + (time * (time + 1)) / 2;

@@ -24,7 +24,11 @@ const findCodePos = (moves, start) => {
 };
 
 export const part1 = input => {
-  const keypad = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+  const keypad = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ];
   const code = [];
   let pos = [1, 1];
 

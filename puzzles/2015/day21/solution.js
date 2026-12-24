@@ -2,10 +2,14 @@ export const formatInput = input => input.split('\n').map(line => +line.split(':
 
 const re = /^(?<name>\w+(\s\+\d)?)\s+(?<cost>\d+)\s+(?<damage>\d+)\s+(?<armor>\d+)$/;
 
-const toObject = callSite => callSite[0].split('\n').filter(Boolean).map(line => {
-  const { groups } = re.exec(line);
-  return { name: groups.name, cost: +groups.cost, damage: +groups.damage, armor: +groups.armor };
-});
+const toObject = callSite =>
+  callSite[0]
+    .split('\n')
+    .filter(Boolean)
+    .map(line => {
+      const { groups } = re.exec(line);
+      return { name: groups.name, cost: +groups.cost, damage: +groups.damage, armor: +groups.armor };
+    });
 
 const weapons = toObject`
 Dagger        8     4       0
@@ -62,15 +66,18 @@ const playMatch = (equipment, hitPoints, damage, armorLevel) => {
 
 export const part1 = input => {
   const goldSpendings = [];
-  weapons.forEach(weapon => armor
-    .forEach(armorItem => rings
-      .forEach((ring1, i1) => rings
-        .forEach((ring2, i2) => {
+  weapons.forEach(weapon =>
+    armor.forEach(armorItem =>
+      rings.forEach((ring1, i1) =>
+        rings.forEach((ring2, i2) => {
           const [win, gold] = playMatch([weapon, armorItem, ring1, i1 !== i2 ? ring2 : null], ...input);
           if (win) {
             goldSpendings.push(gold);
           }
-        }))));
+        }),
+      ),
+    ),
+  );
   return Math.min(...goldSpendings);
 };
 
@@ -87,14 +94,17 @@ const playMatch2 = (equipment, hitPoints, damage, armorLevel) => {
 export const part2 = input => {
   const goldSpendings = new Set();
 
-  weapons.forEach(weapon => armor
-    .forEach(armorItem => rings
-      .forEach((ring1, i1) => rings
-        .forEach((ring2, i2) => {
+  weapons.forEach(weapon =>
+    armor.forEach(armorItem =>
+      rings.forEach((ring1, i1) =>
+        rings.forEach((ring2, i2) => {
           const [loss, gold] = playMatch2([weapon, armorItem, ring1, i1 === i2 ? null : ring2], ...input);
           if (loss) {
             goldSpendings.add(gold);
           }
-        }))));
+        }),
+      ),
+    ),
+  );
   return Math.max(...goldSpendings);
 };

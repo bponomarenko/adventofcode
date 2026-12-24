@@ -1,9 +1,10 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const cardNums = line.split(': ')[1];
-  const [winning, nums] = cardNums.split(' | ').map(group => group.split(' ').filter(Boolean).map(Number));
-  const win = nums.filter(num => winning.includes(num));
-  return win.length > 0 ? [2 ** (win.length - 1), win.length, 1] : [0, 0, 1];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const cardNums = line.split(': ')[1];
+    const [winning, nums] = cardNums.split(' | ').map(group => group.split(' ').filter(Boolean).map(Number));
+    const win = nums.filter(num => winning.includes(num));
+    return win.length > 0 ? [2 ** (win.length - 1), win.length, 1] : [0, 0, 1];
+  });
 
 export const part1 = input => input.sum(([score]) => score);
 

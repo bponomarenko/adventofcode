@@ -2,7 +2,7 @@ import { getRelativeCoord, changeDirection } from '../../utils/grid.js';
 
 export const formatInput = input => input.toGrid();
 
-const isOutOfBounds = (x, y, limits) => (x < limits[0][0] || x >= limits[0][1] || y < limits[1][0] || y >= limits[1][1]);
+const isOutOfBounds = (x, y, limits) => x < limits[0][0] || x >= limits[0][1] || y < limits[1][0] || y >= limits[1][1];
 
 const countEnergizedTiles = (input, startBeam, limits) => {
   const energized = new Map();
@@ -75,26 +75,25 @@ const countEnergizedTiles = (input, startBeam, limits) => {
   return energized.size;
 };
 
-export const part1 = input => countEnergizedTiles(input, { x: -1, y: 0, dir: 'e' }, [[0, input[0].length], [0, input.length]]);
+export const part1 = input =>
+  countEnergizedTiles(input, { x: -1, y: 0, dir: 'e' }, [
+    [0, input[0].length],
+    [0, input.length],
+  ]);
 
 export const part2 = input => {
   const maxY = input.length;
   const maxX = input[0].length;
-  const limits = [[0, maxX], [0, maxY]];
+  const limits = [
+    [0, maxX],
+    [0, maxY],
+  ];
   let max = 0;
   for (let y = 0; y < maxY; y += 1) {
-    max = Math.max(
-      max,
-      countEnergizedTiles(input, { x: -1, y, dir: 'e' }, limits),
-      countEnergizedTiles(input, { x: maxX, y, dir: 'w' }, limits),
-    );
+    max = Math.max(max, countEnergizedTiles(input, { x: -1, y, dir: 'e' }, limits), countEnergizedTiles(input, { x: maxX, y, dir: 'w' }, limits));
   }
   for (let x = 0; x < maxX; x += 1) {
-    max = Math.max(
-      max,
-      countEnergizedTiles(input, { x, y: -1, dir: 's' }, limits),
-      countEnergizedTiles(input, { x, y: maxY, dir: 'n' }, limits),
-    );
+    max = Math.max(max, countEnergizedTiles(input, { x, y: -1, dir: 's' }, limits), countEnergizedTiles(input, { x, y: maxY, dir: 'n' }, limits));
   }
   return max;
 };

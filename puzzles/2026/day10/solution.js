@@ -5,7 +5,10 @@ export const formatInput = input => input.split('\n\n').map(row => row.toGrid())
 
 const findShortestPath = (grid, start) => {
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.length, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.length,
+    state => state.hash,
+  );
   queue.push({ pos: start, length: 0, hash: start.join('-') });
 
   while (queue.size) {
@@ -40,25 +43,25 @@ const findShortestPath = (grid, start) => {
   return 0;
 };
 
-export const part1 = input => input.map(
-  grid => grid.map(
-    (row, y) => row.map(
-      (tile, x) => (tile === '@' ? findShortestPath(grid, [x, y]) : 0),
-    ).sum(),
-  ).sum(),
-).mul();
+export const part1 = input =>
+  input.map(grid => grid.map((row, y) => row.map((tile, x) => (tile === '@' ? findShortestPath(grid, [x, y]) : 0)).sum()).sum()).mul();
 
 const dirs = ['n', 's', 'e', 'w'];
 
 const findShortestGroupPath = grid => {
   const pos = [];
-  grid.forEach((row, y) => row.forEach((tile, x) => {
-    if (tile === '@') {
-      pos.push([x, y]);
-    }
-  }));
+  grid.forEach((row, y) =>
+    row.forEach((tile, x) => {
+      if (tile === '@') {
+        pos.push([x, y]);
+      }
+    }),
+  );
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.length, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.length,
+    state => state.hash,
+  );
   queue.push({ pos, length: 0, hash: pos.join('-') });
 
   while (queue.size) {

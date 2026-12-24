@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [cmd, value] = line.split(' ');
-  return { cmd, value: +value };
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [cmd, value] = line.split(' ');
+    return { cmd, value: +value };
+  });
 
 export const part1 = input => {
   let pos = 0;

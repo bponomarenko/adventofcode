@@ -22,13 +22,13 @@ const findXMas = (grid, x, y) => {
     return false;
   }
   return (
-    (grid[y][x] === 'M' && grid[y + 2][x + 2] === 'S')
-    || (grid[y][x] === 'S' && grid[y + 2][x + 2] === 'M')
-  )
-    && (
-      (grid[y][x + 2] === 'M' && grid[y + 2][x] === 'S')
-      || (grid[y][x + 2] === 'S' && grid[y + 2][x] === 'M')
-    );
+    ((grid[y][x] === 'M' && grid[y + 2][x + 2] === 'S') || (grid[y][x] === 'S' && grid[y + 2][x + 2] === 'M')) &&
+    ((grid[y][x + 2] === 'M' && grid[y + 2][x] === 'S') || (grid[y][x + 2] === 'S' && grid[y + 2][x] === 'M'))
+  );
 };
 
-export const part2 = grid => grid.slice(0, -2).flatMap((row, y) => row.slice(0, -2).map((_, x) => findXMas(grid, x, y))).sum();
+export const part2 = grid =>
+  grid
+    .slice(0, -2)
+    .flatMap((row, y) => row.slice(0, -2).map((_, x) => findXMas(grid, x, y)))
+    .sum();

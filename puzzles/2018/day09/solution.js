@@ -1,4 +1,8 @@
-export const formatInput = input => input.match(/^(\d+) players; last marble is worth (\d+) points$/).slice(1, 3).map(Number);
+export const formatInput = input =>
+  input
+    .match(/^(\d+) players; last marble is worth (\d+) points$/)
+    .slice(1, 3)
+    .map(Number);
 
 const getPos = (length, cur, shift) => (cur + shift + length) % length;
 

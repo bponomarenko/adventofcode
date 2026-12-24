@@ -24,8 +24,7 @@ const evalExpr = expr => {
   return evalSimpleExpr(finalExpr);
 };
 
-export const part1 = input => input.map(expr => evalExpr(expr))
-  .reduce((acc, v) => acc + v, 0);
+export const part1 = input => input.map(expr => evalExpr(expr)).reduce((acc, v) => acc + v, 0);
 
 const sumExprRe = /\d+ \+ \d+/;
 

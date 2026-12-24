@@ -5,7 +5,10 @@ export const part1 = input => {
   let min = Infinity;
 
   for (let i = 0; i < max; i += 1) {
-    min = Math.min(input.sum(num => Math.abs(num - i)), min);
+    min = Math.min(
+      input.sum(num => Math.abs(num - i)),
+      min,
+    );
   }
   return min;
 };
@@ -17,7 +20,10 @@ export const part2 = input => {
   let min = Infinity;
 
   for (let i = 0; i < max; i += 1) {
-    min = Math.min(min, input.sum(num => rate(Math.abs(num - i))));
+    min = Math.min(
+      min,
+      input.sum(num => rate(Math.abs(num - i))),
+    );
   }
   return min;
 };

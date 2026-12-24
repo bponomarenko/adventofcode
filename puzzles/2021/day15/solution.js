@@ -5,9 +5,7 @@ export const formatInput = input => input.split('\n').map(line => line.split('')
 export const part1 = grid => {
   const graph = new aStar.Graph(grid);
   const size = grid.length;
-  return aStar.astar
-    .search(graph, graph.grid[0][0], graph.grid[size - 1][size - 1])
-    .sum(node => grid[node.x][node.y]);
+  return aStar.astar.search(graph, graph.grid[0][0], graph.grid[size - 1][size - 1]).sum(node => grid[node.x][node.y]);
 };
 
 export const part2 = grid => {
@@ -29,7 +27,5 @@ export const part2 = grid => {
   }
 
   const graph = new aStar.Graph(extendedGrid);
-  return aStar.astar
-    .search(graph, graph.grid[0][0], graph.grid[size - 1][size - 1])
-    .sum(node => extendedGrid[node.x][node.y]);
+  return aStar.astar.search(graph, graph.grid[0][0], graph.grid[size - 1][size - 1]).sum(node => extendedGrid[node.x][node.y]);
 };

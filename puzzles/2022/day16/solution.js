@@ -10,10 +10,11 @@ export const formatInput = input => {
   return Object.fromEntries(entries);
 };
 
-const getBlockedValves = scan => Object.entries(scan)
-  .filter(([, { rate }]) => rate)
-  .sort(([, { rate: rate1 }], [, { rate: rate2 }]) => rate2 - rate1)
-  .map(([valve]) => valve);
+const getBlockedValves = scan =>
+  Object.entries(scan)
+    .filter(([, { rate }]) => rate)
+    .sort(([, { rate: rate1 }], [, { rate: rate2 }]) => rate2 - rate1)
+    .map(([valve]) => valve);
 
 const calcMaxPressure = (valves, scan, time) => valves.sum((valve, i) => scan[valve].rate * Math.max(0, time - (i + 1) * 2));
 
@@ -84,12 +85,12 @@ const calcMaxPressure2 = (valves, scan, time1, time2) => {
 
   do {
     canContinue = false;
-    if ((time1 - count * 2) >= 0 && i < valvesCount) {
+    if (time1 - count * 2 >= 0 && i < valvesCount) {
       sum += (time1 - count * 2) * scan[valves[i]].rate;
       i += 1;
       canContinue = true;
     }
-    if ((time2 - count * 2) >= 0 && i < valvesCount) {
+    if (time2 - count * 2 >= 0 && i < valvesCount) {
       sum += (time2 - count * 2) * scan[valves[i]].rate;
       i += 1;
       canContinue = true;
@@ -149,7 +150,12 @@ export const part2 = scan => {
 
       if (pressure + calcMaxPressure2(blocked, scan, time1, time2) > maxPressure) {
         queue.push({
-          tunnel1, tunnel2, time1, time2, pressure, blocked,
+          tunnel1,
+          tunnel2,
+          time1,
+          time2,
+          pressure,
+          blocked,
         });
       }
     }

@@ -16,9 +16,24 @@ export const part1 = input => {
   const matrix = new Array(1000).fill(0).map(() => new Array(1000).fill(false));
 
   const types = [
-    ['turn on ', (x, y) => { matrix[x][y] = true; }],
-    ['turn off ', (x, y) => { matrix[x][y] = false; }],
-    ['toggle ', (x, y) => { matrix[x][y] = !matrix[x][y]; }],
+    [
+      'turn on ',
+      (x, y) => {
+        matrix[x][y] = true;
+      },
+    ],
+    [
+      'turn off ',
+      (x, y) => {
+        matrix[x][y] = false;
+      },
+    ],
+    [
+      'toggle ',
+      (x, y) => {
+        matrix[x][y] = !matrix[x][y];
+      },
+    ],
   ];
 
   input.forEach(instruction => {
@@ -30,9 +45,11 @@ export const part1 = input => {
   });
 
   let count = 0;
-  matrix.forEach(row => row.forEach(isOn => {
-    count += isOn ? 1 : 0;
-  }));
+  matrix.forEach(row =>
+    row.forEach(isOn => {
+      count += isOn ? 1 : 0;
+    }),
+  );
   return count;
 };
 
@@ -40,15 +57,24 @@ export const part2 = input => {
   const matrix = new Array(1000).fill(0).map(() => new Array(1000).fill(0));
 
   const types = [
-    ['turn on ', (x, y) => {
-      matrix[x][y] += 1;
-    }],
-    ['turn off ', (x, y) => {
-      matrix[x][y] = Math.max(matrix[x][y] - 1, 0);
-    }],
-    ['toggle ', (x, y) => {
-      matrix[x][y] += 2;
-    }],
+    [
+      'turn on ',
+      (x, y) => {
+        matrix[x][y] += 1;
+      },
+    ],
+    [
+      'turn off ',
+      (x, y) => {
+        matrix[x][y] = Math.max(matrix[x][y] - 1, 0);
+      },
+    ],
+    [
+      'toggle ',
+      (x, y) => {
+        matrix[x][y] += 2;
+      },
+    ],
   ];
 
   input.forEach(instruction => {
@@ -60,8 +86,10 @@ export const part2 = input => {
   });
 
   let count = 0;
-  matrix.forEach(row => row.forEach(brightness => {
-    count += brightness;
-  }));
+  matrix.forEach(row =>
+    row.forEach(brightness => {
+      count += brightness;
+    }),
+  );
   return count;
 };

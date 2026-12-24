@@ -1,10 +1,12 @@
 export const formatInput = input => {
   const [regs, program] = input.split('\n\n');
   return [
-    Object.fromEntries(regs.split('\n').map(reg => {
-      const [a, b] = reg.split(': ');
-      return [a.slice(-1), +b];
-    })),
+    Object.fromEntries(
+      regs.split('\n').map(reg => {
+        const [a, b] = reg.split(': ');
+        return [a.slice(-1), +b];
+      }),
+    ),
     program.split(': ')[1].split(',').map(Number),
   ];
 };

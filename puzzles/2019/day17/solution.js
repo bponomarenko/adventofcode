@@ -3,12 +3,12 @@ import Intcode from '../intcode.js';
 
 export const formatInput = input => input;
 
-const getScaffolding = program => new Intcode(program)
-  .output
-  .join(',')
-  .split(/,?10,?/)
-  .map(row => (row.length > 0 ? row.split(',').map(Number) : null))
-  .filter(Boolean);
+const getScaffolding = program =>
+  new Intcode(program).output
+    .join(',')
+    .split(/,?10,?/)
+    .map(row => (row.length > 0 ? row.split(',').map(Number) : null))
+    .filter(Boolean);
 
 export const part1 = input => {
   const grid = getScaffolding(input);
@@ -44,7 +44,7 @@ const findPath = (grid, x, y) => {
   const path = [];
   let dir = directionsMap[grid[y][x]];
 
-  for (; ;) {
+  for (;;) {
     // Find next direction
     let nextDir = changeDirection(dir, -90);
     if (isScaffold(grid, getRelativeCoord(x, y, nextDir))) {

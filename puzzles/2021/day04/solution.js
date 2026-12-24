@@ -1,11 +1,15 @@
-export const formatInput = input => input.split('\n\n').reduce((acc, block, index) => {
-  if (index === 0) {
-    acc.nums = block.split(',').map(Number);
-  } else {
-    acc.boards.push(block.split('\n').map(line => line.trim().split(/\s+/).map(Number)));
-  }
-  return acc;
-}, { nums: [], boards: [] });
+export const formatInput = input =>
+  input.split('\n\n').reduce(
+    (acc, block, index) => {
+      if (index === 0) {
+        acc.nums = block.split(',').map(Number);
+      } else {
+        acc.boards.push(block.split('\n').map(line => line.trim().split(/\s+/).map(Number)));
+      }
+      return acc;
+    },
+    { nums: [], boards: [] },
+  );
 
 const markNumber = (board, num) => {
   for (let i = 0; i < 5; i += 1) {

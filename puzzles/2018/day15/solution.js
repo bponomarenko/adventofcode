@@ -1,25 +1,29 @@
 import { getStraightAdjacent, getDistance } from '../../utils/grid.js';
 import BinaryHeap from '../../utils/binary-heap.js';
 
-export const formatInput = input => input.split('\n').map((row, y) => row.split('').map((type, x) => {
-  if (type === 'E' || type === 'G') {
-    return { type, x, y, hp: 200 };
-  }
-  return type === '#' ? null : { empty: true };
-}));
+export const formatInput = input =>
+  input.split('\n').map((row, y) =>
+    row.split('').map((type, x) => {
+      if (type === 'E' || type === 'G') {
+        return { type, x, y, hp: 200 };
+      }
+      return type === '#' ? null : { empty: true };
+    }),
+  );
 
 const readingOrder = (u1, u2) => {
   const dy = u1.y - u2.y;
   return dy === 0 ? u1.x - u2.x : dy;
 };
 
-const getEnemyToAttack = (field, adjacent, enemyType) => adjacent
-  .map(([x, y]) => field[y][x])
-  .filter(unit => unit?.type === enemyType)
-  .sort((u1, u2) => {
-    const hp = u1.hp - u2.hp;
-    return hp === 0 ? readingOrder(u1, u2) : hp;
-  })[0];
+const getEnemyToAttack = (field, adjacent, enemyType) =>
+  adjacent
+    .map(([x, y]) => field[y][x])
+    .filter(unit => unit?.type === enemyType)
+    .sort((u1, u2) => {
+      const hp = u1.hp - u2.hp;
+      return hp === 0 ? readingOrder(u1, u2) : hp;
+    })[0];
 
 const tryToAttack = (field, counts, adjacent, enemyType, attackPower) => {
   const enemy = getEnemyToAttack(field, adjacent, enemyType);
@@ -43,7 +47,10 @@ const getNextMoveLength = ([sx, sy], [fx, fy], field) => {
     return distance;
   }
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.length + getDistance([state.x, state.y], [fx, fy]), state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.length + getDistance([state.x, state.y], [fx, fy]),
+    state => state.hash,
+  );
   queue.push({ x: sx, y: sy, hash: `${sx},${sy}`, length: 0 });
 
   while (queue.size) {
@@ -175,7 +182,7 @@ const calcOutcome = ({ units, rounds }) => units.map(({ hp }) => hp).sum() * rou
 
 export const part1 = input => calcOutcome(playGame(input));
 
-const isWin = ({ units }, initialCount) => (units[0].type === 'E' && units.length === initialCount);
+const isWin = ({ units }, initialCount) => units[0].type === 'E' && units.length === initialCount;
 
 export const part2 = input => {
   const countElves = collectUnits(input).filter(({ type }) => type === 'E').length;

@@ -41,18 +41,19 @@ const countValidPasswords = (start, max, check) => {
 
 export const part1 = input => countValidPasswords(input[0], +input[1].join(''), pass => new Set(pass).size < 6);
 
-export const part2 = input => countValidPasswords(input[0], +input[1].join(''), pass => {
-  let char = pass[0];
-  let count = 1;
-  for (let i = count; i < 6; i += 1) {
-    if (pass[i] === char) {
-      count += 1;
-    } else if (count === 2) {
-      break;
-    } else {
-      count = 1;
+export const part2 = input =>
+  countValidPasswords(input[0], +input[1].join(''), pass => {
+    let char = pass[0];
+    let count = 1;
+    for (let i = count; i < 6; i += 1) {
+      if (pass[i] === char) {
+        count += 1;
+      } else if (count === 2) {
+        break;
+      } else {
+        count = 1;
+      }
+      char = pass[i];
     }
-    char = pass[i];
-  }
-  return count === 2;
-});
+    return count === 2;
+  });

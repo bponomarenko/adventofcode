@@ -7,19 +7,21 @@ const limit = [0, size - 1];
 
 export const part1 = input => {
   const history = new Set();
-  for (; ;) {
+  for (;;) {
     const hash = input.join('');
     if (history.has(hash)) {
       break;
     }
     history.add(hash);
 
-    input = input.map((row, y) => row.map((value, x) => {
-      const bugs = getStraightAdjacent(x, y, limit, limit).filter(([dx, dy]) => input[dy][dx] === '#').length;
-      return bugs === 1 || (value === '.' && bugs === 2) ? '#' : '.';
-    }));
+    input = input.map((row, y) =>
+      row.map((value, x) => {
+        const bugs = getStraightAdjacent(x, y, limit, limit).filter(([dx, dy]) => input[dy][dx] === '#').length;
+        return bugs === 1 || (value === '.' && bugs === 2) ? '#' : '.';
+      }),
+    );
   }
-  return input.flat().sum((value, i) => (2 ** i) * +(value === '#'));
+  return input.flat().sum((value, i) => 2 ** i * +(value === '#'));
 };
 
 const getEmptyGrid = () => new Array(size).fill(0).map(() => new Array(size).fill('.'));
@@ -53,12 +55,7 @@ const getAdjacent = (grids, g, x, y) => {
     fourth = grids[g + 1]?.[0].map((_, dx) => [g + 1, dx, 0]);
   }
 
-  return [
-    ...(first ?? []),
-    ...(second ?? []),
-    ...(third ?? []),
-    ...(fourth ?? []),
-  ];
+  return [...(first ?? []), ...(second ?? []), ...(third ?? []), ...(fourth ?? [])];
 };
 
 export const part2 = (input, isTest) => {
@@ -71,26 +68,24 @@ export const part2 = (input, isTest) => {
     let addLast = false;
 
     for (let g = 0, l = grids.length; g < l; g += 1) {
-      const grid = grids[g].map((row, y) => row.map((value, x) => {
-        if (x === (size - 1) / 2 && y === (size - 1) / 2) {
-          return '.';
-        }
-        const bugs = getAdjacent(grids, g, x, y).filter(([dg, dx, dy]) => grids[dg][dy][dx] === '#').length;
-        let newValue = bugs === 1 || (value === '.' && bugs === 2) ? '#' : '.';
-        if (newValue === '#') {
-          addFirst = addFirst || (g === 0);
-          addLast = addLast || (g === l - 1);
-        }
-        return newValue;
-      }));
+      const grid = grids[g].map((row, y) =>
+        row.map((value, x) => {
+          if (x === (size - 1) / 2 && y === (size - 1) / 2) {
+            return '.';
+          }
+          const bugs = getAdjacent(grids, g, x, y).filter(([dg, dx, dy]) => grids[dg][dy][dx] === '#').length;
+          let newValue = bugs === 1 || (value === '.' && bugs === 2) ? '#' : '.';
+          if (newValue === '#') {
+            addFirst = addFirst || g === 0;
+            addLast = addLast || g === l - 1;
+          }
+          return newValue;
+        }),
+      );
       newGrids.push(grid);
     }
 
-    grids = [
-      ...(addFirst ? [getEmptyGrid()] : []),
-      ...newGrids,
-      ...(addLast ? [getEmptyGrid()] : []),
-    ];
+    grids = [...(addFirst ? [getEmptyGrid()] : []), ...newGrids, ...(addLast ? [getEmptyGrid()] : [])];
   }
   return grids.flatMap(grid => grid.flat()).sum(value => +(value === '#'));
 };

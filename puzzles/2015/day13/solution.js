@@ -1,9 +1,10 @@
 const re = /^(?<n1>\w+)(.+\sgain\s(?<plus>\d+).+| .+\slose\s(?<minus>\d+).+)\s(?<n2>\w+).$/;
 
-export const formatInput = input => input.split('\n').map(str => {
-  const { n1, n2, plus, minus } = re.exec(str).groups;
-  return { n1, n2, change: plus ? +plus : -minus };
-});
+export const formatInput = input =>
+  input.split('\n').map(str => {
+    const { n1, n2, plus, minus } = re.exec(str).groups;
+    return { n1, n2, change: plus ? +plus : -minus };
+  });
 
 const getSeatingPlans = guests => {
   if (guests.length > 1) {
@@ -23,12 +24,13 @@ const getHappinessChange = (map, guest, nextGuest, prevGuest) => {
 };
 
 export const part1 = happinessMap => {
-  const projectedHappinessLevels = getSeatingPlans(happinessMap.map(({ n1 }) => n1).unique())
-    .map(plan => plan.reduce((acc, guest, index) => {
+  const projectedHappinessLevels = getSeatingPlans(happinessMap.map(({ n1 }) => n1).unique()).map(plan =>
+    plan.reduce((acc, guest, index) => {
       const nextIndex = index + 1 === plan.length ? 0 : index + 1;
       const prevIndex = index - 1 < 0 ? plan.length - 1 : index - 1;
       return acc + getHappinessChange(happinessMap, guest, plan[nextIndex], plan[prevIndex]);
-    }, 0));
+    }, 0),
+  );
   return Math.max(...projectedHappinessLevels);
 };
 
@@ -40,13 +42,12 @@ export const part2 = happinessMap => {
   });
   guests.push('myself');
 
-  return getSeatingPlans(guests)
-    .reduce((max, plan) => {
-      const happinessLevel = plan.reduce((acc, guest, index) => {
-        const nextIndex = index + 1 === plan.length ? 0 : index + 1;
-        const prevIndex = index - 1 < 0 ? plan.length - 1 : index - 1;
-        return acc + getHappinessChange(happinessMap, guest, plan[nextIndex], plan[prevIndex]);
-      }, 0);
-      return Math.max(max, happinessLevel);
+  return getSeatingPlans(guests).reduce((max, plan) => {
+    const happinessLevel = plan.reduce((acc, guest, index) => {
+      const nextIndex = index + 1 === plan.length ? 0 : index + 1;
+      const prevIndex = index - 1 < 0 ? plan.length - 1 : index - 1;
+      return acc + getHappinessChange(happinessMap, guest, plan[nextIndex], plan[prevIndex]);
     }, 0);
+    return Math.max(max, happinessLevel);
+  }, 0);
 };

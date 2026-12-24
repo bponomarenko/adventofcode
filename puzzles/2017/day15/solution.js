@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').reduce((acc, line) => {
-  const [, generator, , , value] = line.split(' ');
-  return { ...acc, [generator]: +value };
-}, {});
+export const formatInput = input =>
+  input.split('\n').reduce((acc, line) => {
+    const [, generator, , , value] = line.split(' ');
+    return { ...acc, [generator]: +value };
+  }, {});
 
 const getGenValue = (value, factor) => (value * factor) % 2147483647;
 const getGenAValue = value => getGenValue(value, 16807);

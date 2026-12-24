@@ -11,9 +11,12 @@ export const getSquareSum = (grid, sx, sy, size) => {
   return sum;
 };
 
-export const fillGrid = serial => new Array(300).fill(0).map((_, y) => new Array(300).fill(0).map((__, x) => {
-  const rackId = x + 11;
-  let level = ((rackId * (y + 1)) + serial) * rackId;
-  level = Math.floor((level % 1000) / 100);
-  return level - 5;
-}));
+export const fillGrid = serial =>
+  new Array(300).fill(0).map((_, y) =>
+    new Array(300).fill(0).map((__, x) => {
+      const rackId = x + 11;
+      let level = (rackId * (y + 1) + serial) * rackId;
+      level = Math.floor((level % 1000) / 100);
+      return level - 5;
+    }),
+  );

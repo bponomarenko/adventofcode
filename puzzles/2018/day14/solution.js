@@ -5,6 +5,7 @@ function* scoreboards() {
   let elf1 = 0;
   let elf2 = 1;
 
+  // oxlint-disable-next-line no-constant-condition
   while (true) {
     // 1. produce new recipes
     const score = scoreboard[elf1] + scoreboard[elf2];

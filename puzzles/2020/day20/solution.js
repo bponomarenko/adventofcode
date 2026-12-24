@@ -7,12 +7,7 @@ class Tile {
     this.id = id;
     this.image = image;
 
-    const sides = [
-      Array.from(image[0]),
-      image.map(row => row[row.length - 1]),
-      Array.from(image[image.length - 1]),
-      image.map(row => row[0]),
-    ];
+    const sides = [Array.from(image[0]), image.map(row => row[row.length - 1]), Array.from(image[image.length - 1]), image.map(row => row[0])];
 
     this.variations = [sides.map(row2num)];
 
@@ -23,7 +18,6 @@ class Tile {
 
     sides[1].reverse();
     sides[3].reverse();
-    // eslint-disable-next-line no-self-assign
     [sides[0], sides[2]] = [sides[0], sides[2]];
     this.variations.push(sides.map(row2num));
 
@@ -35,11 +29,13 @@ class Tile {
 
   countMatchingSides(tile) {
     const matchingSides = new Set();
-    this.variations.forEach(sides => sides.forEach(side => {
-      if (tile.containsSide(side)) {
-        matchingSides.add(side);
-      }
-    }));
+    this.variations.forEach(sides =>
+      sides.forEach(side => {
+        if (tile.containsSide(side)) {
+          matchingSides.add(side);
+        }
+      }),
+    );
     return matchingSides.size;
   }
 
@@ -51,7 +47,10 @@ class Tile {
 export const part1 = input => {
   const tiles = input.map(rawTile => {
     const [idRow, ...imageRows] = rawTile.split('\n');
-    return new Tile(+idRow.slice(4, -1), imageRows.map(row => row.split('')));
+    return new Tile(
+      +idRow.slice(4, -1),
+      imageRows.map(row => row.split('')),
+    );
   });
 
   return tiles
@@ -145,8 +144,9 @@ class SmallTile extends Tile2 {
   }
 
   getOrientations(leftSide, topSide) {
-    return orientations.filter(orientation => (!leftSide || leftSide === this.getSide(orientation, 3))
-      && (!topSide || topSide === this.getSide(orientation, 0)));
+    return orientations.filter(
+      orientation => (!leftSide || leftSide === this.getSide(orientation, 3)) && (!topSide || topSide === this.getSide(orientation, 0)),
+    );
   }
 
   getSide(orientation, sideIndex) {
@@ -175,12 +175,11 @@ const findCorrectField = (tiles, field, y = 0, x = 0) => {
         return null;
       }
 
-      return tile.getOrientations(leftTile?.[0].getSide(leftTile[1], 1), topTile?.[0].getSide(topTile[1], 2))
-        .map(orientation => {
-          const fieldClone = field.map(row => row.map(v => v && Array.from(v)));
-          fieldClone[y][x] = [tile, orientation];
-          return fieldClone;
-        });
+      return tile.getOrientations(leftTile?.[0].getSide(leftTile[1], 1), topTile?.[0].getSide(topTile[1], 2)).map(orientation => {
+        const fieldClone = field.map(row => row.map(v => v && Array.from(v)));
+        fieldClone[y][x] = [tile, orientation];
+        return fieldClone;
+      });
     })
     .filter(Boolean);
 
@@ -214,33 +213,32 @@ const mergeTiles = field => {
   return map;
 };
 
-const monster = [
-  '..................#.'.split(''),
-  '#....##....##....###'.split(''),
-  '.#..#..#..#..#..#...'.split(''),
-];
+const monster = ['..................#.'.split(''), '#....##....##....###'.split(''), '.#..#..#..#..#..#...'.split('')];
 const monsterNums = monster.map(row => row2num2(row));
 
 export const part2 = input => {
   const tiles = input.map(rawTile => {
     const [idRow, ...imageRows] = rawTile.split('\n');
-    return new SmallTile(+idRow.slice(4, -1), imageRows.map(row => row.split('')));
+    return new SmallTile(
+      +idRow.slice(4, -1),
+      imageRows.map(row => row.split('')),
+    );
   });
 
   // Find information for each tile on how many tiles it can side with
-  const tileWithMatches = tiles
-    .map(tile => {
-      const matchingTiles = tiles
-        .map(tile2 => (tile.id !== tile2.id ? tile.countMatchingSides(tile2) : [0]))
-        .filter(([count]) => count > 0);
-      const tileIds = new Set(matchingTiles.map(([, id]) => id));
-      return [tile, matchingTiles.length, Array.from(tileIds)];
-    });
+  const tileWithMatches = tiles.map(tile => {
+    const matchingTiles = tiles.map(tile2 => (tile.id !== tile2.id ? tile.countMatchingSides(tile2) : [0])).filter(([count]) => count > 0);
+    const tileIds = new Set(matchingTiles.map(([, id]) => id));
+    return [tile, matchingTiles.length, Array.from(tileIds)];
+  });
 
   // Assuming the field is a square
   const fieldSize = Math.sqrt(tileWithMatches.length);
   // Arranged field tiles
-  const field = findCorrectField(tileWithMatches, new Array(fieldSize).fill(0).map(() => new Array(fieldSize).fill(null)));
+  const field = findCorrectField(
+    tileWithMatches,
+    new Array(fieldSize).fill(0).map(() => new Array(fieldSize).fill(null)),
+  );
   const map = mergeTiles(field);
   const seaMap = new Tile2(map);
 

@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [patterns, output] = line.split(' | ');
-  return [patterns.trim().split(' '), output.trim().split(' ')];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [patterns, output] = line.split(' | ');
+    return [patterns.trim().split(' '), output.trim().split(' ')];
+  });
 
 const baseRules = [
   null,

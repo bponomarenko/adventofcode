@@ -39,7 +39,12 @@ export const part1 = ([size, lengths]) => {
   const listSize = +size;
   // Array with numbers 0 - listSize
   const list = Array.from(new Array(listSize), (_, i) => i);
-  const [first, second] = computeInRounds(list, lengths.split(/,\s?/).map(num => +num), listSize, 1);
+  const [first, second] = computeInRounds(
+    list,
+    lengths.split(/,\s?/).map(num => +num),
+    listSize,
+    1,
+  );
   return first * second;
 };
 

@@ -1,20 +1,24 @@
 const towerRegex = /(.+)\s\(([0-9]+)\)/;
 
 // Parse input into object with "name", "weight" and optional towers "towersAbove"
-export const formatInput = input => input.split('\n').map(line => {
-  const [tower, discs] = line.split(' -> ');
-  const [, name, weight] = tower.match(towerRegex);
-  return { name, weight: +weight, towersAbove: discs?.split(', ') };
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [tower, discs] = line.split(' -> ');
+    const [, name, weight] = tower.match(towerRegex);
+    return { name, weight: +weight, towersAbove: discs?.split(', ') };
+  });
 
 export const part1 = input => {
   // Collection of the referenced nodes
   const refs = new Set();
 
-  input.filter(({ towersAbove }) => !!towersAbove?.length)
-    .forEach(({ towersAbove }) => towersAbove.forEach(tower => {
-      refs.add(tower);
-    }));
+  input
+    .filter(({ towersAbove }) => !!towersAbove?.length)
+    .forEach(({ towersAbove }) =>
+      towersAbove.forEach(tower => {
+        refs.add(tower);
+      }),
+    );
 
   // Find tower that wasn't referenced
   return input.find(({ name }) => !refs.has(name))?.name;
@@ -56,7 +60,7 @@ const findCorrectedWeight = (towers, name) => {
       return towers.get(faultyTowerName).weight + (sums[1] - sums[0]);
     }
     // Find sum of weights of all towers above
-    tower.sum = tower.weight + (Array.from(sumCounts.keys())[0] * tower.towersAbove.length);
+    tower.sum = tower.weight + Array.from(sumCounts.keys())[0] * tower.towersAbove.length;
   }
   return null;
 };
@@ -64,11 +68,16 @@ const findCorrectedWeight = (towers, name) => {
 export const part2 = input => {
   // Get root node from the first part
   const rootName = part1(input);
-  const towers = new Map(input.map(tower => [tower.name, {
-    ...tower,
-    // Add sum to towers without towers above
-    sum: tower.towersAbove ? null : tower.weight,
-  }]));
+  const towers = new Map(
+    input.map(tower => [
+      tower.name,
+      {
+        ...tower,
+        // Add sum to towers without towers above
+        sum: tower.towersAbove ? null : tower.weight,
+      },
+    ]),
+  );
   // Start recursive function to find corrected weight
   return findCorrectedWeight(towers, rootName);
 };

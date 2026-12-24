@@ -1,14 +1,11 @@
-export const formatInput = input => input
-  .split('\n')
-  .map(row => row.split('~').map(pos => pos.split(',').map(Number)))
-  .sort((brick1, brick2) => Math.min(brick1[0][2], brick1[1][2]) - Math.min(brick2[0][2], brick2[1][2]));
+export const formatInput = input =>
+  input
+    .split('\n')
+    .map(row => row.split('~').map(pos => pos.split(',').map(Number)))
+    .sort((brick1, brick2) => Math.min(brick1[0][2], brick1[1][2]) - Math.min(brick2[0][2], brick2[1][2]));
 
-const onSegment = ([px, py], [qx, qy], [rx, ry]) => (
-  qx <= Math.max(px, rx)
-  && qx >= Math.min(px, rx)
-  && qy <= Math.max(py, ry)
-  && qy >= Math.min(py, ry)
-);
+const onSegment = ([px, py], [qx, qy], [rx, ry]) =>
+  qx <= Math.max(px, rx) && qx >= Math.min(px, rx) && qy <= Math.max(py, ry) && qy >= Math.min(py, ry);
 
 const getOrientation = ([px, py], [qx, qy], [rx, ry]) => {
   // See https://www.geeksforgeeks.org/orientation-3-ordered-points/
@@ -25,11 +22,13 @@ const doIntersect = (start1, end1, start2, end2) => {
   const o2 = getOrientation(start1, end1, end2);
   const o3 = getOrientation(start2, end2, start1);
   const o4 = getOrientation(start2, end2, end1);
-  return (o1 !== o2 && o3 !== o4)
-    || (o1 === 0 && onSegment(start1, start2, end1))
-    || (o2 === 0 && onSegment(start1, end2, end1))
-    || (o3 === 0 && onSegment(start2, start1, end2))
-    || (o4 === 0 && onSegment(start2, end1, end2));
+  return (
+    (o1 !== o2 && o3 !== o4) ||
+    (o1 === 0 && onSegment(start1, start2, end1)) ||
+    (o2 === 0 && onSegment(start1, end2, end1)) ||
+    (o3 === 0 && onSegment(start2, start1, end2)) ||
+    (o4 === 0 && onSegment(start2, end1, end2))
+  );
 };
 
 const stackBricks = input => {
@@ -87,30 +86,30 @@ const stackBricks = input => {
 export const part1 = input => {
   const stackedBricks = stackBricks(input);
   // find all bricks that can be disintegrated
-  return stackedBricks
-    .filter(({ supports }) => supports.length === 0 || supports.every(i => stackedBricks[i].supportedBy.length > 1))
-    .length;
+  return stackedBricks.filter(({ supports }) => supports.length === 0 || supports.every(i => stackedBricks[i].supportedBy.length > 1)).length;
 };
 
 export const part2 = input => {
   const stackedBricks = stackBricks(input);
   // find all bricks that can be disintegrated
-  return stackedBricks.map(({ supports }, index) => {
-    if (supports.length === 0) {
-      return 0;
-    }
-    const moved = new Set();
-    const queue = [index];
+  return stackedBricks
+    .map(({ supports }, index) => {
+      if (supports.length === 0) {
+        return 0;
+      }
+      const moved = new Set();
+      const queue = [index];
 
-    while (queue.length) {
-      const movedIndex = queue.shift();
-      moved.add(movedIndex);
-      stackedBricks[movedIndex].supports.forEach(supportIndex => {
-        if (stackedBricks[supportIndex].supportedBy.every(i => moved.has(i))) {
-          queue.push(supportIndex);
-        }
-      });
-    }
-    return moved.size - 1;
-  }).sum();
+      while (queue.length) {
+        const movedIndex = queue.shift();
+        moved.add(movedIndex);
+        stackedBricks[movedIndex].supports.forEach(supportIndex => {
+          if (stackedBricks[supportIndex].supportedBy.every(i => moved.has(i))) {
+            queue.push(supportIndex);
+          }
+        });
+      }
+      return moved.size - 1;
+    })
+    .sum();
 };

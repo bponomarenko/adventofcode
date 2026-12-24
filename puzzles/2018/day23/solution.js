@@ -1,9 +1,10 @@
 import { getDistance } from '../../utils/grid.js';
 
-export const formatInput = input => input.split('\n').map((row, i) => {
-  const [pos, radius] = row.slice(5).split('>, r=');
-  return [+radius, pos.split(',').map(Number), i];
-});
+export const formatInput = input =>
+  input.split('\n').map((row, i) => {
+    const [pos, radius] = row.slice(5).split('>, r=');
+    return [+radius, pos.split(',').map(Number), i];
+  });
 
 export const part1 = input => {
   const [radius, position] = input.sort(([r1], [r2]) => r2 - r1)[0];

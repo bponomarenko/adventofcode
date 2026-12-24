@@ -233,7 +233,6 @@
             "checkLoops": true
           }
         ],
-        "no-control-regex": ["error"],
         "no-debugger": ["error"],
         "no-dupe-else-if": ["error"],
         "no-dupe-keys": ["error"],

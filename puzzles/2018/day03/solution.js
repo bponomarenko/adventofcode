@@ -1,9 +1,10 @@
 const claimRe = /^#(.+) @ (.+),(.+): (.+)x(.+)$/;
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [, id, left, top, width, height] = line.match(claimRe);
-  return [+id, +left, +top, +width, +height];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [, id, left, top, width, height] = line.match(claimRe);
+    return [+id, +left, +top, +width, +height];
+  });
 
 export const part1 = input => {
   const claimedAreas = new Map();

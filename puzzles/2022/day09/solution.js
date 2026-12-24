@@ -1,9 +1,10 @@
 import { getRelativeCoord } from '../../utils/grid.js';
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [cmd, size] = line.split(' ');
-  return [(x, y) => getRelativeCoord(x, y, cmd), +size];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [cmd, size] = line.split(' ');
+    return [(x, y) => getRelativeCoord(x, y, cmd), +size];
+  });
 
 const getDx = (k1, k2) => k1[0] - k2[0];
 const getDy = (k1, k2) => k1[1] - k2[1];

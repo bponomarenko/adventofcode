@@ -30,16 +30,17 @@ const findRocks = lines => {
   return { rocks, leftX, rightX, bottomY };
 };
 
-const findStartY = rocks => Array.from(rocks)
-  .map(line => (line.startsWith('500,') ? +line.split(',')[1] : null))
-  .filter(Boolean)
-  .sort((a, b) => a - b)[0] - 1;
+const findStartY = rocks =>
+  Array.from(rocks)
+    .map(line => (line.startsWith('500,') ? +line.split(',')[1] : null))
+    .filter(Boolean)
+    .sort((a, b) => a - b)[0] - 1;
 
 const fillSand = (input, checkLimits = true) => {
   const { rocks, leftX, rightX, bottomY } = findRocks(input);
   const start = [500, findStartY(rocks)];
 
-  const isInbound = (x, y) => y > 0 && (checkLimits ? x >= leftX && x <= rightX && y < (bottomY - 2) : true);
+  const isInbound = (x, y) => y > 0 && (checkLimits ? x >= leftX && x <= rightX && y < bottomY - 2 : true);
   const isFree = (x, y) => y !== bottomY && !rocks.has(`${x},${y}`);
   let count = checkLimits ? 0 : 1;
 

@@ -1,13 +1,14 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const parts = line.split(' ');
-  if (line.includes('from')) {
-    return [parts[0], { rel: parts[2].split(',').map(Number), from: parts[4] }];
-  }
-  if (line.includes('between')) {
-    return [parts[0], { between: [parts[3], parts[5]] }];
-  }
-  return [parts[0], { pos: parts[3].split(',').map(Number) }];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const parts = line.split(' ');
+    if (line.includes('from')) {
+      return [parts[0], { rel: parts[2].split(',').map(Number), from: parts[4] }];
+    }
+    if (line.includes('between')) {
+      return [parts[0], { between: [parts[3], parts[5]] }];
+    }
+    return [parts[0], { pos: parts[3].split(',').map(Number) }];
+  });
 
 const getMap = entries => {
   const map = new Map();
@@ -70,8 +71,7 @@ const getMap = entries => {
     console.log(map.size, `${arr.length}/${len}`);
   } while (arr.length < len);
 
-  const mm = arr.filter((([name, { between }]) => between?.some(n => map.has(n))));
-  const s = new Set(mm.map(([n]) => n));
+  const mm = arr.filter(([, { between }]) => between?.some(n => map.has(n)));
   console.log(mm.map(([n, { between }]) => [n, between]));
   console.log(map.get('QDPBF'));
 

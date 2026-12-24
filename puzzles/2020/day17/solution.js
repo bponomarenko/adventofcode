@@ -2,19 +2,24 @@ export const formatInput = input => input.split('\n').map(row => row.split('').m
 
 const countActive = (dim, limits) => {
   let count = 0;
-  for (let z = (limits?.[0][0] ?? 0); z < (limits?.[0][1] ?? dim.length); z += 1) {
+  for (let z = limits?.[0][0] ?? 0; z < (limits?.[0][1] ?? dim.length); z += 1) {
     const slice = dim[z] ?? [];
-    for (let y = (limits?.[1][0] ?? 0); y < (limits?.[1][1] ?? slice.length); y += 1) {
+    for (let y = limits?.[1][0] ?? 0; y < (limits?.[1][1] ?? slice.length); y += 1) {
       const row = slice[y] ?? [];
-      for (let x = (limits?.[2][0] ?? 0); x < (limits?.[2][1] ?? row.length); x += 1) {
-        count += (row[x] ? 1 : 0);
+      for (let x = limits?.[2][0] ?? 0; x < (limits?.[2][1] ?? row.length); x += 1) {
+        count += row[x] ? 1 : 0;
       }
     }
   }
   return count;
 };
 
-const countActiveNeighbours = (dim, z, y, x) => countActive(dim, [[z - 1, z + 2], [y - 1, y + 2], [x - 1, x + 2]]) - (dim[z]?.[y]?.[x] ? 1 : 0);
+const countActiveNeighbours = (dim, z, y, x) =>
+  countActive(dim, [
+    [z - 1, z + 2],
+    [y - 1, y + 2],
+    [x - 1, x + 2],
+  ]) - (dim[z]?.[y]?.[x] ? 1 : 0);
 
 const setValue = (dim, z, y, x, value) => {
   if (value) {
@@ -37,17 +42,19 @@ export const part1 = input => {
   const shift = 10;
 
   const z0 = Array.from(input);
-  const dim = new Array(shift + 1).fill(0).map((_, z) => new Array(shift + z0.length).fill(0).map((__, y) => {
-    const row = new Array(shift).fill(false);
-    if (z === shift) {
-      if (y >= shift) {
-        row.push(...z0[y - shift]);
-      } else {
-        row.push(...new Array(z0[0].length).fill(false));
+  const dim = new Array(shift + 1).fill(0).map((_, z) =>
+    new Array(shift + z0.length).fill(0).map((__, y) => {
+      const row = new Array(shift).fill(false);
+      if (z === shift) {
+        if (y >= shift) {
+          row.push(...z0[y - shift]);
+        } else {
+          row.push(...new Array(z0[0].length).fill(false));
+        }
       }
-    }
-    return row;
-  }));
+      return row;
+    }),
+  );
 
   const zBoxNext = [shift - 1, shift + 2];
   const yBoxNext = [shift - 1, shift + z0.length + 1];
@@ -63,7 +70,7 @@ export const part1 = input => {
       for (let y = yBox[0]; y < yBox[1]; y += 1) {
         for (let x = xBox[0]; x < xBox[1]; x += 1) {
           const active = countActiveNeighbours(dimClone, z, y, x);
-          const value = dimClone[z]?.[y]?.[x] ? (active === 2 || active === 3) : active === 3;
+          const value = dimClone[z]?.[y]?.[x] ? active === 2 || active === 3 : active === 3;
           setValue(dim, z, y, x, value);
 
           if (value) {
@@ -94,14 +101,14 @@ export const part1 = input => {
 
 const countActive2 = (dim, limits) => {
   let count = 0;
-  for (let w = (limits?.[0][0] ?? 0); w < (limits?.[0][1] ?? dim.length); w += 1) {
+  for (let w = limits?.[0][0] ?? 0; w < (limits?.[0][1] ?? dim.length); w += 1) {
     const cube = dim[w] ?? [];
-    for (let z = (limits?.[1][0] ?? 0); z < (limits?.[1][1] ?? dim.length); z += 1) {
+    for (let z = limits?.[1][0] ?? 0; z < (limits?.[1][1] ?? dim.length); z += 1) {
       const slice = cube[z] ?? [];
-      for (let y = (limits?.[2][0] ?? 0); y < (limits?.[2][1] ?? slice.length); y += 1) {
+      for (let y = limits?.[2][0] ?? 0; y < (limits?.[2][1] ?? slice.length); y += 1) {
         const row = slice[y] ?? [];
-        for (let x = (limits?.[3][0] ?? 0); x < (limits?.[3][1] ?? row.length); x += 1) {
-          count += (row[x] ? 1 : 0);
+        for (let x = limits?.[3][0] ?? 0; x < (limits?.[3][1] ?? row.length); x += 1) {
+          count += row[x] ? 1 : 0;
         }
       }
     }
@@ -109,8 +116,13 @@ const countActive2 = (dim, limits) => {
   return count;
 };
 
-// eslint-disable-next-line @stylistic/max-len
-const countActiveNeighbours2 = (dim, w, z, y, x) => countActive2(dim, [[w - 1, w + 2], [z - 1, z + 2], [y - 1, y + 2], [x - 1, x + 2]]) - (dim[w]?.[z]?.[y]?.[x] ? 1 : 0);
+const countActiveNeighbours2 = (dim, w, z, y, x) =>
+  countActive2(dim, [
+    [w - 1, w + 2],
+    [z - 1, z + 2],
+    [y - 1, y + 2],
+    [x - 1, x + 2],
+  ]) - (dim[w]?.[z]?.[y]?.[x] ? 1 : 0);
 
 const setValue2 = (dim, w, z, y, x, value) => {
   if (value) {
@@ -137,19 +149,21 @@ export const part2 = input => {
   const shift = 10;
 
   const z0 = Array.from(input);
-  const dim = new Array(shift + 1)
-    .fill(0)
-    .map((_, w) => new Array(shift + 1).fill(0).map((__, z) => new Array(shift + z0.length).fill(0).map((___, y) => {
-      const row = new Array(shift).fill(false);
-      if (z === shift && w === shift) {
-        if (y >= shift) {
-          row.push(...z0[y - shift]);
-        } else {
-          row.push(...new Array(z0[0].length).fill(false));
+  const dim = new Array(shift + 1).fill(0).map((_, w) =>
+    new Array(shift + 1).fill(0).map((__, z) =>
+      new Array(shift + z0.length).fill(0).map((___, y) => {
+        const row = new Array(shift).fill(false);
+        if (z === shift && w === shift) {
+          if (y >= shift) {
+            row.push(...z0[y - shift]);
+          } else {
+            row.push(...new Array(z0[0].length).fill(false));
+          }
         }
-      }
-      return row;
-    })));
+        return row;
+      }),
+    ),
+  );
 
   const wBoxNext = [shift - 1, shift + 2];
   const zBoxNext = [shift - 1, shift + 2];
@@ -168,7 +182,7 @@ export const part2 = input => {
         for (let y = yBox[0]; y < yBox[1]; y += 1) {
           for (let x = xBox[0]; x < xBox[1]; x += 1) {
             const active = countActiveNeighbours2(dimClone, w, z, y, x);
-            const value = dimClone[w]?.[z]?.[y]?.[x] ? (active === 2 || active === 3) : active === 3;
+            const value = dimClone[w]?.[z]?.[y]?.[x] ? active === 2 || active === 3 : active === 3;
             setValue2(dim, w, z, y, x, value);
 
             if (value) {

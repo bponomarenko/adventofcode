@@ -26,7 +26,7 @@ const findStationVisibleAsteroids = input => {
         deg = dy > 0 ? 0 : 180;
       } else {
         // eslint-disable-next-line no-nested-ternary
-        const shift = dy < 0 ? 180 : (dx > 0 ? 0 : 360);
+        const shift = dy < 0 ? 180 : dx > 0 ? 0 : 360;
         deg = (Math.atan(dx / dy) * 180) / Math.PI + shift;
       }
       angles.set(deg, (angles.get(deg) ?? []).concat([[x, y]]));

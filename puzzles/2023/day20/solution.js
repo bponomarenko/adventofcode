@@ -1,19 +1,14 @@
 export const formatInput = input => {
   const entries = input.split('\n').map(row => {
     const [prefix, dest] = row.split(' -> ');
-    return [
-      prefix === 'broadcaster' ? prefix : prefix.slice(1),
-      { type: prefix.slice(0, 1), dest: dest.split(', ') },
-    ];
+    return [prefix === 'broadcaster' ? prefix : prefix.slice(1), { type: prefix.slice(0, 1), dest: dest.split(', ') }];
   });
 
   const modules = Object.fromEntries(entries);
   entries.forEach(([name, { type }]) => {
     if (type === '&') {
       // find all the inputs
-      const inputEntries = entries
-        .filter(([, { dest }]) => dest.includes(name))
-        .map(([from]) => [from, false]);
+      const inputEntries = entries.filter(([, { dest }]) => dest.includes(name)).map(([from]) => [from, false]);
       modules[name].pulses = Object.fromEntries(inputEntries);
     }
   });
@@ -24,12 +19,13 @@ const runMachine = (machine, counterLimit, onSignal) => {
   const queue = [];
   let counter = 0;
 
-  const sendSignals = (dest, signal, from) => dest.forEach(name => {
-    if (onSignal(signal, from, counter)) {
-      counterLimit = 0;
-    }
-    queue.push([name, signal, from]);
-  });
+  const sendSignals = (dest, signal, from) =>
+    dest.forEach(name => {
+      if (onSignal(signal, from, counter)) {
+        counterLimit = 0;
+      }
+      queue.push([name, signal, from]);
+    });
 
   while (counter < counterLimit) {
     sendSignals(['broadcaster'], false, 'button');
@@ -49,7 +45,11 @@ const runMachine = (machine, counterLimit, onSignal) => {
           break;
         case '&':
           mod.pulses[from] = signal;
-          sendSignals(mod.dest, Object.values(mod.pulses).some(pulse => !pulse), name);
+          sendSignals(
+            mod.dest,
+            Object.values(mod.pulses).some(pulse => !pulse),
+            name,
+          );
           break;
         case 'finish':
           if (!signal) {

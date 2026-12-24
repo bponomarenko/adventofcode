@@ -1,9 +1,6 @@
 export const formatInput = input => {
   const [rules, pages] = input.split('\n\n');
-  return [
-    rules.split('\n').map(line => line.split('|').map(Number)),
-    pages.split('\n').map(line => line.split(',').map(Number)),
-  ];
+  return [rules.split('\n').map(line => line.split('|').map(Number)), pages.split('\n').map(line => line.split(',').map(Number))];
 };
 
 const isValid = (row, rules) => rules.every(([p1, p2]) => !row.includes(p1) || !row.includes(p2) || row.indexOf(p1) < row.indexOf(p2));

@@ -1,9 +1,6 @@
 export const formatInput = input => {
   const [ranges, ids] = input.split('\n\n');
-  return [
-    ranges.split('\n').map(line => line.toNumArray('-')),
-    ids.toNumArray('\n'),
-  ];
+  return [ranges.split('\n').map(line => line.toNumArray('-')), ids.toNumArray('\n')];
 };
 
 export const part1 = ([ranges, ids]) => ids.filter(id => ranges.some(([min, max]) => id >= min && id <= max)).length;

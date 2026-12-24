@@ -1,4 +1,5 @@
-export const formatInput = input => input.split('\n').map(line => line.match(/^Step (.{1}) must be finished before step (.{1}) can begin.$/).slice(1, 3));
+export const formatInput = input =>
+  input.split('\n').map(line => line.match(/^Step (.{1}) must be finished before step (.{1}) can begin.$/).slice(1, 3));
 
 const buildTree = steps => {
   const deps = new Map();

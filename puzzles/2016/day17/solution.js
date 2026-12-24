@@ -6,8 +6,8 @@ export const formatInput = input => input;
 const gridSize = 3;
 const openRe = /[^0-9a]/;
 
-const getMoves = (pos, hash) => ['U', 'D', 'L', 'R']
-  .filter((move, i) => (i % 2 === 0 ? pos[i > 1 ? 1 : 0] > 0 : pos[i > 1 ? 1 : 0] < gridSize) && openRe.test(hash[i]));
+const getMoves = (pos, hash) =>
+  ['U', 'D', 'L', 'R'].filter((move, i) => (i % 2 === 0 ? pos[i > 1 ? 1 : 0] > 0 : pos[i > 1 ? 1 : 0] < gridSize) && openRe.test(hash[i]));
 
 export const part1 = input => {
   const queue = [{ path: '', pos: [0, 0] }];

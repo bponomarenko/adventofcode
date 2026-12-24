@@ -1,9 +1,10 @@
 import { getRelativeCoord, getNormalisedDirection, changeDirection } from '../../utils/grid.js';
 
-export const formatInput = input => input.toGrid('\n', ' ').map(([dir, count, color]) => [
-  [getNormalisedDirection(dir), +count],
-  [changeDirection('e', +color.at(-2) * 90), parseInt(color.slice(2, 7), 16)],
-]);
+export const formatInput = input =>
+  input.toGrid('\n', ' ').map(([dir, count, color]) => [
+    [getNormalisedDirection(dir), +count],
+    [changeDirection('e', +color.at(-2) * 90), parseInt(color.slice(2, 7), 16)],
+  ]);
 
 /**
  * Implements Shoelace formula
@@ -22,12 +23,14 @@ const getPolygonArea = points => {
 const countInteriorPoints = (digPlan, useColor) => {
   let pos = [0, 0];
   let borderPoints = 0;
-  const points = digPlan.map(([set1, set2]) => {
-    const [dir, size] = useColor ? set2 : set1;
-    pos = getRelativeCoord(...pos, dir, size);
-    borderPoints += size;
-    return pos;
-  }).toSpliced(0, 0, pos);
+  const points = digPlan
+    .map(([set1, set2]) => {
+      const [dir, size] = useColor ? set2 : set1;
+      pos = getRelativeCoord(...pos, dir, size);
+      borderPoints += size;
+      return pos;
+    })
+    .toSpliced(0, 0, pos);
   // This result is based on the Pick's formula (https://www.mathed.page/geometry-labs/pick)
   return getPolygonArea(points) + borderPoints / 2 + 1;
 };

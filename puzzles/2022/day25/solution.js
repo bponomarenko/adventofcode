@@ -1,13 +1,17 @@
 export const formatInput = input => input.split('\n');
 
-const toDecimal = snafu => snafu.split('').reverse().sum((value, i) => {
-  if (value === '-') {
-    value = -1;
-  } else if (value === '=') {
-    value = -2;
-  }
-  return value * 5 ** i;
-});
+const toDecimal = snafu =>
+  snafu
+    .split('')
+    .reverse()
+    .sum((value, i) => {
+      if (value === '-') {
+        value = -1;
+      } else if (value === '=') {
+        value = -2;
+      }
+      return value * 5 ** i;
+    });
 
 const toSNAFU = num => {
   let pow = 0;

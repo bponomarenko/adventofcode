@@ -38,4 +38,11 @@ const findTrees = (dx, dy, lines) => {
   return trees;
 };
 
-export const part2 = lines => [[1, 1], [3, 1], [5, 1], [7, 1], [1, 2]].power(([dx, dy]) => findTrees(dx, dy, lines));
+export const part2 = lines =>
+  [
+    [1, 1],
+    [3, 1],
+    [5, 1],
+    [7, 1],
+    [1, 2],
+  ].power(([dx, dy]) => findTrees(dx, dy, lines));

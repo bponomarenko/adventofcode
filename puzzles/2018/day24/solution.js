@@ -1,23 +1,31 @@
 const groupRe = /^(\d+) units each with (\d+) hit points(?: \((.+)\))? with an attack that does (\d+) (\w+) damage at initiative (\d+)$/;
 
-export const formatInput = input => input.split('\n\n').flatMap(army => army.split('\n').slice(1).map(group => {
-  const [count, hp, qualities, damage, damageType, initiative] = group.match(groupRe).slice(1);
-  const entries = qualities?.split('; ')
-    .map(quality => (
-      quality.startsWith('weak')
-        ? ['weak', quality.replace('weak to ', '').split(', ')]
-        : ['immune', quality.replace('immune to ', '').split(', ')]
-    )) ?? [];
-  return {
-    type: army.slice(0, army.indexOf(':')),
-    count: +count,
-    hp: +hp,
-    damage: +damage,
-    damageType,
-    initiative: +initiative,
-    ...Object.fromEntries(entries),
-  };
-}));
+export const formatInput = input =>
+  input.split('\n\n').flatMap(army =>
+    army
+      .split('\n')
+      .slice(1)
+      .map(group => {
+        const [count, hp, qualities, damage, damageType, initiative] = group.match(groupRe).slice(1);
+        const entries =
+          qualities
+            ?.split('; ')
+            .map(quality =>
+              quality.startsWith('weak')
+                ? ['weak', quality.replace('weak to ', '').split(', ')]
+                : ['immune', quality.replace('immune to ', '').split(', ')],
+            ) ?? [];
+        return {
+          type: army.slice(0, army.indexOf(':')),
+          count: +count,
+          hp: +hp,
+          damage: +damage,
+          damageType,
+          initiative: +initiative,
+          ...Object.fromEntries(entries),
+        };
+      }),
+  );
 
 const effectivePower = group => group.count * group.damage;
 const calculateDamage = (attacker, target) => effectivePower(attacker) * (target.weak?.includes(attacker.damageType) ? 2 : 1);
@@ -71,9 +79,12 @@ const combatArmies = groups => {
   return groups;
 };
 
-export const part1 = input => combatArmies(input).map(({ count }) => count).sum();
+export const part1 = input =>
+  combatArmies(input)
+    .map(({ count }) => count)
+    .sum();
 
-const boost = (groups, damage) => groups.map(group => ({ ...group, damage: group.damage + (damage * (group.type !== 'Infection')) }));
+const boost = (groups, damage) => groups.map(group => ({ ...group, damage: group.damage + damage * (group.type !== 'Infection') }));
 
 export const part2 = input => {
   let boostDamage = 0;

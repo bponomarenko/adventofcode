@@ -6,17 +6,19 @@ export const formatInput = input => {
   let start;
   let end;
   return [
-    grid.map((row, y) => row.map((char, x) => {
-      if (char === 'E') {
-        end = [x, y];
-        return '.';
-      }
-      if (char === 'S') {
-        start = [x, y];
-        return '.';
-      }
-      return char;
-    })),
+    grid.map((row, y) =>
+      row.map((char, x) => {
+        if (char === 'E') {
+          end = [x, y];
+          return '.';
+        }
+        if (char === 'S') {
+          start = [x, y];
+          return '.';
+        }
+        return char;
+      }),
+    ),
     start,
     end,
   ];
@@ -31,9 +33,17 @@ const turns = [
 
 const findShortestPath = (grid, [sx, sy], [ex, ey]) => {
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.score, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.score,
+    state => state.hash,
+  );
   queue.push({
-    x: sx, y: sy, score: 0, dir: 'e', hash: `${sx},${sy},e`, path: new Set([`${sx}-${sy}`]),
+    x: sx,
+    y: sy,
+    score: 0,
+    dir: 'e',
+    hash: `${sx},${sy},e`,
+    path: new Set([`${sx}-${sy}`]),
   });
 
   let bestState;
@@ -75,7 +85,12 @@ const findShortestPath = (grid, [sx, sy], [ex, ey]) => {
         const path = new Set(state.path);
         path.add(`${x}-${y}`);
         queue.push({
-          x, y, dir, score, hash, path,
+          x,
+          y,
+          dir,
+          score,
+          hash,
+          path,
         });
       }
     });

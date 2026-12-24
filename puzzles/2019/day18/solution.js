@@ -9,29 +9,34 @@ export const formatInput = input => {
   const grid = input.toGrid();
   const keys = new Map();
   let start;
-  grid.forEach((row, y) => row.forEach((tile, x) => {
-    if (tile === '#' || tile === '.') {
-      return;
-    }
-    if (tile === '@') {
-      start = [x, y];
-      grid[y][x] = '.';
-      return;
-    }
-    if (isKey(tile)) {
-      keys.set(keyCode(tile), [x, y]);
-      grid[y][x] = '.';
-    } else {
-      grid[y][x] = keyCode(tile.toLowerCase());
-    }
-  }));
+  grid.forEach((row, y) =>
+    row.forEach((tile, x) => {
+      if (tile === '#' || tile === '.') {
+        return;
+      }
+      if (tile === '@') {
+        start = [x, y];
+        grid[y][x] = '.';
+        return;
+      }
+      if (isKey(tile)) {
+        keys.set(keyCode(tile), [x, y]);
+        grid[y][x] = '.';
+      } else {
+        grid[y][x] = keyCode(tile.toLowerCase());
+      }
+    }),
+  );
   return [grid, start, keys];
 };
 
 const findShortestPath = (grid, start, finish, keys) => {
   finish = finish.join('-');
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.length, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.length,
+    state => state.hash,
+  );
   queue.push({ pos: start, length: 0, hash: start.join('-') });
 
   while (queue.size) {
@@ -69,7 +74,10 @@ export const part1 = ([grid, start, keysPos]) => {
   const keys = Array.from(keysPos.keys());
   const allKeys = keys.reduce((acc, key) => acc | key, 0);
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.length, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.length,
+    state => state.hash,
+  );
   queue.push({ pos: start, keys: 0, length: 0, hash: `${start.join('-')}-0` });
 
   while (queue.size) {

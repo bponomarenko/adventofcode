@@ -1,4 +1,8 @@
-export const formatInput = input => input.split('\n').map(Number).sort((a, b) => a - b);
+export const formatInput = input =>
+  input
+    .split('\n')
+    .map(Number)
+    .sort((a, b) => a - b);
 
 export const part1 = input => {
   const diffs = [0, 0, 1];
@@ -28,5 +32,5 @@ export const part2 = arr => {
       distance = 0;
     }
   }
-  return distances.power(d => (2 ** d - (d > 2 ? 1 : 0)));
+  return distances.power(d => 2 ** d - (d > 2 ? 1 : 0));
 };

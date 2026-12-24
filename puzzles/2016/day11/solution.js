@@ -1,15 +1,16 @@
 import BinaryHeap from '../../utils/binary-heap.js';
 
-export const formatInput = input => input.split('\n').map(floor => {
-  const [, content] = floor.slice(0, -1).split(' contains ');
-  if (content === 'nothing relevant') {
-    return [];
-  }
-  return content.split(/,?\sand\s|,\s/).map(item => {
-    const [, name, component] = item.split(' ');
-    return [name.split('-')[0], component];
+export const formatInput = input =>
+  input.split('\n').map(floor => {
+    const [, content] = floor.slice(0, -1).split(' contains ');
+    if (content === 'nothing relevant') {
+      return [];
+    }
+    return content.split(/,?\sand\s|,\s/).map(item => {
+      const [, name, component] = item.split(' ');
+      return [name.split('-')[0], component];
+    });
   });
-});
 
 const lastFloor = 3;
 const sort = items => items.sort((a, b) => a - b);
@@ -39,14 +40,18 @@ class State {
     if (!this.#snapshot) {
       const typeMap = new Map();
       let counter = 1;
-      const floors = this.floors.map(items => items.map(item => {
-        const type = Math.abs(item);
-        if (!typeMap.has(type)) {
-          typeMap.set(type, counter);
-          counter += 1;
-        }
-        return typeMap.get(type) * (item > 0 ? 1 : -1);
-      }).join(','));
+      const floors = this.floors.map(items =>
+        items
+          .map(item => {
+            const type = Math.abs(item);
+            if (!typeMap.has(type)) {
+              typeMap.set(type, counter);
+              counter += 1;
+            }
+            return typeMap.get(type) * (item > 0 ? 1 : -1);
+          })
+          .join(','),
+      );
 
       this.#snapshot = [this.el].concat(floors).join('|');
     }
@@ -66,7 +71,7 @@ class State {
 
     const allItems = combo.concat(items);
     // Make sure all elements are compatible between each other.
-    return allItems.every(item => item < 0 || allItems.some(subItem => (subItem + item === 0) && subItem < 0));
+    return allItems.every(item => item < 0 || allItems.some(subItem => subItem + item === 0 && subItem < 0));
   }
 
   clone(floorIndex, combo) {
@@ -101,7 +106,7 @@ class State {
         // try to go with two of them (if compatible)
         // if name the same, they are of the matching group
         // if not – check if the type is the same
-        if ((item1 + item2 === 0) || (item1 < 0 && item2 < 0)) {
+        if (item1 + item2 === 0 || (item1 < 0 && item2 < 0)) {
           if (canMoveUp && this.canGoToFloor(this.el + 1, [item1, item2])) {
             componentCombos.push(this.clone(this.el + 1, [item1, item2]));
             canMoveTwoItemsUp = true;
@@ -126,18 +131,25 @@ class State {
 const mapToFloors = floors => {
   const numMap = new Map();
   let num = 1;
-  return floors.map(items => sort(items.map(([name, type]) => {
-    if (!numMap.has(name)) {
-      numMap.set(name, num);
-      num += 1;
-    }
-    return numMap.get(name) * (type === 'generator' ? -1 : 1);
-  })));
+  return floors.map(items =>
+    sort(
+      items.map(([name, type]) => {
+        if (!numMap.has(name)) {
+          numMap.set(name, num);
+          num += 1;
+        }
+        return numMap.get(name) * (type === 'generator' ? -1 : 1);
+      }),
+    ),
+  );
 };
 
 const countSteps = floors => {
   const initialState = new State(0, mapToFloors(floors), 0);
-  const queue = new BinaryHeap(state => state.score, state => state.snapshot);
+  const queue = new BinaryHeap(
+    state => state.score,
+    state => state.snapshot,
+  );
   queue.push(initialState);
   const visited = new Set([]);
 
@@ -174,11 +186,6 @@ const countSteps = floors => {
 export const part1 = input => countSteps(input);
 
 export const part2 = input => {
-  input[0].push(
-    ['elerium', 'generator'],
-    ['elerium', 'microchip'],
-    ['dilithium', 'generator'],
-    ['dilithium', 'microchip'],
-  );
+  input[0].push(['elerium', 'generator'], ['elerium', 'microchip'], ['dilithium', 'generator'], ['dilithium', 'microchip']);
   return countSteps(input);
 };

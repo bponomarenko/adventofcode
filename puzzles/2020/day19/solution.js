@@ -6,7 +6,10 @@ const parseRules = raw => {
       // eslint-disable-next-line no-eval
       rules.set(+index, eval(def));
     } else {
-      rules.set(+index, def.split(' | ').map(subRules => subRules.split(' ')));
+      rules.set(
+        +index,
+        def.split(' | ').map(subRules => subRules.split(' ')),
+      );
     }
   });
   return rules;

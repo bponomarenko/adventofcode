@@ -150,58 +150,60 @@ const findMinimumMana = (hitPoints, damage, roundFn) => {
   return min;
 };
 
-export const part1 = ([hitPoints, damage]) => findMinimumMana(hitPoints, damage, queueStr => {
-  const [playerStr, bossStr, spell] = queueStr.split(':');
-  const player = Player.deserialize(playerStr);
-  const boss = Boss.deserialize(bossStr);
+export const part1 = ([hitPoints, damage]) =>
+  findMinimumMana(hitPoints, damage, queueStr => {
+    const [playerStr, bossStr, spell] = queueStr.split(':');
+    const player = Player.deserialize(playerStr);
+    const boss = Boss.deserialize(bossStr);
 
-  applyEffects(player, boss);
-
-  if (player.points > 0 && boss.points > 0) {
-    playerAttack(player, boss, spell);
-  }
-
-  if (player.points > 0 && boss.points > 0) {
     applyEffects(player, boss);
-  }
 
-  if (player.points > 0 && boss.points > 0) {
-    bossAttack(player, boss);
-  }
+    if (player.points > 0 && boss.points > 0) {
+      playerAttack(player, boss, spell);
+    }
 
-  if (player.points > 0 && boss.points > 0) {
-    return [false, getQueueOptions(player, boss)];
-  }
-  return [true, player.points > 0 && boss.points <= 0 ? player.spent : null];
-});
+    if (player.points > 0 && boss.points > 0) {
+      applyEffects(player, boss);
+    }
 
-export const part2 = ([hitPoints, damage]) => findMinimumMana(hitPoints, damage, queueStr => {
-  const [playerStr, bossStr, spell] = queueStr.split(':');
-  const player = Player.deserialize(playerStr);
-  const boss = Boss.deserialize(bossStr);
+    if (player.points > 0 && boss.points > 0) {
+      bossAttack(player, boss);
+    }
 
-  player.points -= 1;
+    if (player.points > 0 && boss.points > 0) {
+      return [false, getQueueOptions(player, boss)];
+    }
+    return [true, player.points > 0 && boss.points <= 0 ? player.spent : null];
+  });
 
-  if (player.points > 0 && boss.points > 0) {
-    applyEffects(player, boss);
-  }
+export const part2 = ([hitPoints, damage]) =>
+  findMinimumMana(hitPoints, damage, queueStr => {
+    const [playerStr, bossStr, spell] = queueStr.split(':');
+    const player = Player.deserialize(playerStr);
+    const boss = Boss.deserialize(bossStr);
 
-  if (player.points > 0 && boss.points > 0) {
-    playerAttack(player, boss, spell);
-  }
+    player.points -= 1;
 
-  player.points -= 1;
+    if (player.points > 0 && boss.points > 0) {
+      applyEffects(player, boss);
+    }
 
-  if (player.points > 0 && boss.points > 0) {
-    applyEffects(player, boss);
-  }
+    if (player.points > 0 && boss.points > 0) {
+      playerAttack(player, boss, spell);
+    }
 
-  if (player.points > 0 && boss.points > 0) {
-    bossAttack(player, boss);
-  }
+    player.points -= 1;
 
-  if (player.points > 0 && boss.points > 0) {
-    return [false, getQueueOptions(player, boss)];
-  }
-  return [true, player.points > 0 && boss.points <= 0 ? player.spent : null];
-});
+    if (player.points > 0 && boss.points > 0) {
+      applyEffects(player, boss);
+    }
+
+    if (player.points > 0 && boss.points > 0) {
+      bossAttack(player, boss);
+    }
+
+    if (player.points > 0 && boss.points > 0) {
+      return [false, getQueueOptions(player, boss)];
+    }
+    return [true, player.points > 0 && boss.points <= 0 ? player.spent : null];
+  });

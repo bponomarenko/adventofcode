@@ -58,7 +58,10 @@ export const part1 = input => {
     .slice(0, 3)
     .flatMap(([wire]) => {
       const [node1, node2] = wire.split(',');
-      return [[node1, node2], [node2, node1]];
+      return [
+        [node1, node2],
+        [node2, node1],
+      ];
     });
   const skipWires = Object.fromEntries(skipWireEntries);
 
@@ -67,4 +70,4 @@ export const part1 = input => {
 };
 
 // There is no coding challenge for the part 2, yay :)
-export const part2 = () => 'That\'s a wrap';
+export const part2 = () => "That's a wrap";

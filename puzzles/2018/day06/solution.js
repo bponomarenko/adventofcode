@@ -6,12 +6,7 @@ const sortNums = arr => arr.sort(([a], [b]) => a - b);
 const getLimits = points => {
   const xValues = points.map(([x]) => x);
   const yValues = points.map(([, y]) => y);
-  return [
-    Math.min(...xValues),
-    Math.max(...xValues),
-    Math.min(...yValues),
-    Math.max(...yValues),
-  ];
+  return [Math.min(...xValues), Math.max(...xValues), Math.min(...yValues), Math.max(...yValues)];
 };
 
 export const part1 = input => {

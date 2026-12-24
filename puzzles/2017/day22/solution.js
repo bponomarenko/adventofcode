@@ -4,11 +4,13 @@ export const formatInput = input => {
   const lines = input.split('\n');
   const center = [(lines[0].length - 1) / 2, (lines.length - 1) / 2];
   const infectedNodes = new Map();
-  lines.forEach((line, y) => line.split('').forEach((node, x) => {
-    if (node === '#') {
-      infectedNodes.set(`${x - center[0]},${y - center[1]}`, 'I');
-    }
-  }));
+  lines.forEach((line, y) =>
+    line.split('').forEach((node, x) => {
+      if (node === '#') {
+        infectedNodes.set(`${x - center[0]},${y - center[1]}`, 'I');
+      }
+    }),
+  );
   return infectedNodes;
 };
 

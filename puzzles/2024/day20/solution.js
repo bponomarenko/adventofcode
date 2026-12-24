@@ -7,16 +7,18 @@ export const formatInput = input => {
   const grid = input.toGrid();
   let start;
   let finish;
-  grid.forEach((row, y) => row.forEach((char, x) => {
-    if (char === 'S') {
-      grid[y][x] = '.';
-      start = [x, y];
-    }
-    if (char === 'E') {
-      grid[y][x] = '.';
-      finish = [x, y];
-    }
-  }));
+  grid.forEach((row, y) =>
+    row.forEach((char, x) => {
+      if (char === 'S') {
+        grid[y][x] = '.';
+        start = [x, y];
+      }
+      if (char === 'E') {
+        grid[y][x] = '.';
+        finish = [x, y];
+      }
+    }),
+  );
   return [grid, start, finish];
 };
 
@@ -44,19 +46,20 @@ export const part1 = ([grid, start, finish]) => {
   return sum;
 };
 
-export const part2 = ([grid, start, finish]) => new Promise(resolve => {
-  const pool = new WorkerPool({ workerPath: join(import.meta.dirname, 'cheats-worker.js') });
-  const limits = grid.gridLimits();
-  const path = getPath(grid, limits, start, finish);
-  let sum = 0;
+export const part2 = ([grid, start, finish]) =>
+  new Promise(resolve => {
+    const pool = new WorkerPool({ workerPath: join(import.meta.dirname, 'cheats-worker.js') });
+    const limits = grid.gridLimits();
+    const path = getPath(grid, limits, start, finish);
+    let sum = 0;
 
-  pool.on('done', () => {
-    resolve(sum);
-  });
+    pool.on('done', () => {
+      resolve(sum);
+    });
 
-  path.slice(0, -100).forEach((_, startIndex) => {
-    pool.runTask({ path, startIndex, cheatSize: 20, limits }, res => {
-      sum += res;
+    path.slice(0, -100).forEach((_, startIndex) => {
+      pool.runTask({ path, startIndex, cheatSize: 20, limits }, res => {
+        sum += res;
+      });
     });
   });
-});

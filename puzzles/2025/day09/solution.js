@@ -13,10 +13,22 @@ export const part1 = input => {
 };
 
 const getRectLines = ([x1, y1], [x2, y2]) => [
-  [[x1, y1], [x1, y2]],
-  [[x1, y2], [x2, y2]],
-  [[x2, y2], [x2, y1]],
-  [[x2, y1], [x1, y1]],
+  [
+    [x1, y1],
+    [x1, y2],
+  ],
+  [
+    [x1, y2],
+    [x2, y2],
+  ],
+  [
+    [x2, y2],
+    [x2, y1],
+  ],
+  [
+    [x2, y1],
+    [x1, y1],
+  ],
 ];
 
 export const part2 = input => {

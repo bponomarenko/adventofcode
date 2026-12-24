@@ -2,19 +2,18 @@ import { getDistance } from '../../utils/grid.js';
 
 const lineRe = /^Sensor at x=(-?\d+), y=(-?\d+): closest beacon is at x=(-?\d+), y=(-?\d+)$/;
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [, sx, sy, bx, by] = line.match(lineRe);
-  const sensor = [+sx, +sy];
-  const beacon = [+bx, +by];
-  return { sensor, beacon, distance: getDistance(sensor, beacon) };
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [, sx, sy, bx, by] = line.match(lineRe);
+    const sensor = [+sx, +sy];
+    const beacon = [+bx, +by];
+    return { sensor, beacon, distance: getDistance(sensor, beacon) };
+  });
 
 export const part1 = input => {
   const y = 2000000;
   // Only use sensors that affect specified line
-  const inputSlice = input
-    .map(row => ({ ...row, dy: row.distance - Math.abs(y - row.sensor[1]) }))
-    .filter(({ dy }) => dy >= 0);
+  const inputSlice = input.map(row => ({ ...row, dy: row.distance - Math.abs(y - row.sensor[1]) })).filter(({ dy }) => dy >= 0);
 
   const ranges = [];
   inputSlice.forEach(({ sensor, dy }) => {
@@ -46,7 +45,10 @@ export const part2 = input => {
   const max = 4000000;
 
   for (let i = 0; i < input.length; i += 1) {
-    const { sensor: [x, y], distance } = input[i];
+    const {
+      sensor: [x, y],
+      distance,
+    } = input[i];
     // Check sensor outer positions and see if they are vithin range of other sensors
     // If not – that's the one
     for (let j = 0; j <= distance; j += 1) {

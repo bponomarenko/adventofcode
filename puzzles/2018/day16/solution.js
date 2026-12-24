@@ -105,7 +105,9 @@ export const part2 = ([samples, program]) => {
       if (sample.options) {
         sample.options = sample.options.filter(name => !opcodeMap.has(name));
       } else {
-        sample.options = opcodeNames.filter(name => !opcodeMap.has(name) && opcodes[name](Array.from(sample.before), ...sample.values).join(',') === sample.afterHash);
+        sample.options = opcodeNames.filter(
+          name => !opcodeMap.has(name) && opcodes[name](Array.from(sample.before), ...sample.values).join(',') === sample.afterHash,
+        );
       }
 
       if (sample.options.length === 1) {

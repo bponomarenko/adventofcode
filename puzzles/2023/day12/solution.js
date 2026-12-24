@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(row => {
-  const [springs, groups] = row.split(' ');
-  return [springs, groups.split(',').map(Number)];
-});
+export const formatInput = input =>
+  input.split('\n').map(row => {
+    const [springs, groups] = row.split(' ');
+    return [springs, groups.split(',').map(Number)];
+  });
 
 const countVariations = (springs, groups, startPos = 0, startIndex = 0, memory = new Map()) => {
   const maxPos = springs.length - 1;
@@ -63,13 +64,7 @@ const countVariations = (springs, groups, startPos = 0, startIndex = 0, memory =
       if (memory.has(hash2)) {
         variation2 = memory.get(hash2);
       } else {
-        variation2 = countVariations(
-          `${springs.substring(0, pos)}#${springs.substring(pos + 1)}`,
-          groups,
-          pos,
-          index,
-          memory,
-        );
+        variation2 = countVariations(`${springs.substring(0, pos)}#${springs.substring(pos + 1)}`, groups, pos, index, memory);
         memory.set(hash2, variation2);
       }
       return variation1 + variation2;
@@ -80,8 +75,9 @@ const countVariations = (springs, groups, startPos = 0, startIndex = 0, memory =
 
 export const part1 = input => input.sum(params => countVariations(...params));
 
-export const part2 = input => input.sum(([springs, groups]) => {
-  groups = new Array(5).fill(groups).flat();
-  springs = new Array(5).fill(springs).join('?');
-  return countVariations(springs, groups);
-});
+export const part2 = input =>
+  input.sum(([springs, groups]) => {
+    groups = new Array(5).fill(groups).flat();
+    springs = new Array(5).fill(springs).join('?');
+    return countVariations(springs, groups);
+  });

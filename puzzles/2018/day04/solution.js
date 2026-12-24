@@ -2,22 +2,22 @@ const logRe = /-(?<month>\d{2})-(?<day>\d{2}) (?<hour>\d{2}):(?<minute>\d{2})\] 
 
 const order = ['month', 'day', 'hour', 'minute'];
 
-export const formatInput = input => input.split('\n')
-  .map(line => {
-    const {
-      month, day, hour, minute, guard, up,
-    } = line.match(logRe).groups;
-    const log = { month: +month, day: +day, hour: +hour, minute: +minute };
+export const formatInput = input =>
+  input
+    .split('\n')
+    .map(line => {
+      const { month, day, hour, minute, guard, up } = line.match(logRe).groups;
+      const log = { month: +month, day: +day, hour: +hour, minute: +minute };
 
-    if (guard) {
-      return { ...log, guard: +guard };
-    }
-    return { ...log, sleep: !up };
-  })
-  .sort((log1, log2) => {
-    const prop = order.find(param => log1[param] !== log2[param]);
-    return prop ? log1[prop] - log2[prop] : 0;
-  });
+      if (guard) {
+        return { ...log, guard: +guard };
+      }
+      return { ...log, sleep: !up };
+    })
+    .sort((log1, log2) => {
+      const prop = order.find(param => log1[param] !== log2[param]);
+      return prop ? log1[prop] - log2[prop] : 0;
+    });
 
 const getSleepingHistory = input => {
   const sleepingIds = new Set();
@@ -67,12 +67,13 @@ const getSleepingHistory = input => {
 
 export const part1 = input => {
   const history = getSleepingHistory(input);
-  const sleepingBeauty = Array.from(history.entries())
-    .reduce((most, [id, { total }]) => (total > most.total ? { id, total } : most), { total: 0 })
-    .id;
-  const sleepingMinute = Array.from(history.get(sleepingBeauty).minutes.entries())
-    .reduce((most, [min, count]) => (count > most.count ? { min, count } : most), { count: 0 })
-    .min;
+  const sleepingBeauty = Array.from(history.entries()).reduce((most, [id, { total }]) => (total > most.total ? { id, total } : most), {
+    total: 0,
+  }).id;
+  const sleepingMinute = Array.from(history.get(sleepingBeauty).minutes.entries()).reduce(
+    (most, [min, count]) => (count > most.count ? { min, count } : most),
+    { count: 0 },
+  ).min;
   return sleepingBeauty * sleepingMinute;
 };
 

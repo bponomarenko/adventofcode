@@ -49,16 +49,27 @@ const tools = [
 const canEnter = (type, tool) => tools[type].includes(tool);
 
 export const part2 = ([depth, target]) => {
-  const limits = [[0, Infinity], [0, Infinity]];
+  const limits = [
+    [0, Infinity],
+    [0, Infinity],
+  ];
   const visited = new Set();
   const memo = new Map();
-  const queue = new BinaryHeap(({ time, x, y, tool }) => time + getDistance([x, y], target) + (tool !== 't') * 7, state => state.hash);
+  const queue = new BinaryHeap(
+    ({ time, x, y, tool }) => time + getDistance([x, y], target) + (tool !== 't') * 7,
+    state => state.hash,
+  );
   queue.push({
-    x: 0, y: 0, time: 0, tool: 't', type: 0, hash: '0,0,t',
+    x: 0,
+    y: 0,
+    time: 0,
+    tool: 't',
+    type: 0,
+    hash: '0,0,t',
   });
 
   while (queue.size) {
-  // 1. Get next state
+    // 1. Get next state
     const state = queue.pop();
 
     // 2. Check if we got to the exit

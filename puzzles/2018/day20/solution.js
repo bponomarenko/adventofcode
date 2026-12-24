@@ -59,8 +59,7 @@ const getMatrix = input => {
   return [fillGaps(matrix), startPos];
 };
 
-const getMoveOptions = (grid, [x, y], limits) => getStraightAdjacent(x, y, ...limits)
-  .filter(([nx, ny]) => grid[ny][nx] !== '#');
+const getMoveOptions = (grid, [x, y], limits) => getStraightAdjacent(x, y, ...limits).filter(([nx, ny]) => grid[ny][nx] !== '#');
 
 const findShortestPath = (grid, limits, start, end, history) => {
   const queue = [{ path: [start], length: 1 }];
@@ -104,13 +103,15 @@ export const part1 = input => {
   const history = new Map();
   let longestPath = 0;
 
-  matrix.forEach((row, y) => row.forEach((cell, x) => {
-    if (cell === '.' && !history.has(`${x}-${y}`)) {
-      const [path, pathLength] = findShortestPath(matrix, limits, [x, y], start, history);
-      longestPath = Math.max(longestPath, pathLength);
-      path.forEach((node, i) => history.set(node.join('-'), pathLength - i));
-    }
-  }));
+  matrix.forEach((row, y) =>
+    row.forEach((cell, x) => {
+      if (cell === '.' && !history.has(`${x}-${y}`)) {
+        const [path, pathLength] = findShortestPath(matrix, limits, [x, y], start, history);
+        longestPath = Math.max(longestPath, pathLength);
+        path.forEach((node, i) => history.set(node.join('-'), pathLength - i));
+      }
+    }),
+  );
   return longestPath / 2;
 };
 

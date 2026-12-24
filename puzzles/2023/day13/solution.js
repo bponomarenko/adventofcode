@@ -38,14 +38,20 @@ const findReflectionY = (grid, withFix) => {
   return !withFix || fixed ? found + 1 : 0;
 };
 
-const countReflections = (input, withFix) => input.map((grid, i) => {
-  const foundY = findReflectionY(grid, withFix, i);
-  if (foundY > 0) {
-    return 100 * foundY;
-  }
-  const rotatedGrid = grid.map(row => row.split('')).rotateGrid().map(row => row.join(''));
-  return findReflectionY(rotatedGrid, withFix, i);
-}).sum();
+const countReflections = (input, withFix) =>
+  input
+    .map((grid, i) => {
+      const foundY = findReflectionY(grid, withFix, i);
+      if (foundY > 0) {
+        return 100 * foundY;
+      }
+      const rotatedGrid = grid
+        .map(row => row.split(''))
+        .rotateGrid()
+        .map(row => row.join(''));
+      return findReflectionY(rotatedGrid, withFix, i);
+    })
+    .sum();
 
 export const part1 = input => countReflections(input);
 

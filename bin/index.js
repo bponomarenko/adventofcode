@@ -16,9 +16,10 @@ import getLeaderboardPosition from '../lib/leaderboard.js';
 
 process.noDeprecation = true;
 
-const withDayAndYear = command => command
-  .option('-y, --year <year>', 'Year of the puzzle to scaffold', Number, process.env.YEAR ? +process.env.YEAR : new Date().getFullYear())
-  .option('-d, --day <day>', 'Day of the puzzle to scaffold', Number, new Date().getDate());
+const withDayAndYear = command =>
+  command
+    .option('-y, --year <year>', 'Year of the puzzle to scaffold', Number, process.env.YEAR ? +process.env.YEAR : new Date().getFullYear())
+    .option('-d, --day <day>', 'Day of the puzzle to scaffold', Number, new Date().getDate());
 
 let runningProcess;
 let abortController;
@@ -98,7 +99,7 @@ const watchAndRunCommand = ({ name, onResult, onCommand, args }) => {
           return;
         }
 
-        let doRestart = await onCommand?.(cmd, args) || cmd === 'r' || cmd === 'c';
+        let doRestart = (await onCommand?.(cmd, args)) || cmd === 'r' || cmd === 'c';
 
         if (cmd === 'c') {
           args[2] = args[2] === 1 ? 2 : 1;
@@ -159,9 +160,7 @@ withDayAndYear(program.command('solve'))
   .addOption(new Option('--no-open', 'Do not open the solution file in the code editor').env('NO_FILE_OPEN'))
   .option('--no-watch', 'Do not run solution in a watch mode')
   .option('--no-validate', 'Do not run validation test cases prior to solving a solution')
-  .action(async (part, {
-    watch, init, open, year, day, validate,
-  }) => {
+  .action(async (part, { watch, init, open, year, day, validate }) => {
     if (init) {
       // Initialize the project first
       await initPuzzle(year, day, open);
@@ -231,7 +230,7 @@ withDayAndYear(program.command('test'))
   .argument('<answer>', 'Expected answer')
   .argument('[input]', 'Test input')
   .action(async (part, answer, inputArg, { year, day }) => {
-    const input = inputArg || await readInput();
+    const input = inputArg || (await readInput());
     return addTest(year, day, part, input, answer);
   });
 
@@ -254,4 +253,4 @@ withDayAndYear(program.command('easter-egg'))
     logError(error);
     process.exitCode = 1;
   }
-}());
+})();

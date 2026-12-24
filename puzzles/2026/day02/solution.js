@@ -4,12 +4,14 @@ const sequence = 'roygbv';
 
 const getDistance = input => {
   let index = 0;
-  return input.map(waypoint => {
-    const nextIndex = sequence.indexOf(waypoint);
-    const res = nextIndex > index ? nextIndex - index : sequence.length - index + nextIndex;
-    index = nextIndex;
-    return res;
-  }).sum();
+  return input
+    .map(waypoint => {
+      const nextIndex = sequence.indexOf(waypoint);
+      const res = nextIndex > index ? nextIndex - index : sequence.length - index + nextIndex;
+      index = nextIndex;
+      return res;
+    })
+    .sum();
 };
 
 export const part1 = input => getDistance(input);

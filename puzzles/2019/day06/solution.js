@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [center, satellite] = line.split(')');
-  return [satellite, center];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [center, satellite] = line.split(')');
+    return [satellite, center];
+  });
 
 const countOrbits = (map, leaf) => (map.has(leaf) ? 1 + countOrbits(map, map.get(leaf)) : 0);
 

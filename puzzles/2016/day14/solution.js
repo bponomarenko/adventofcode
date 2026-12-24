@@ -33,77 +33,78 @@ export const part1 = input => {
 };
 
 // For part2 parallelization was necessary (to get under 1 min)
-export const part2 = input => new Promise(resolve => {
-  const pool = new WorkerPool({ workerPath: new URL('get-hash-worker.js', import.meta.url).pathname, autoClose: false });
+export const part2 = input =>
+  new Promise(resolve => {
+    const pool = new WorkerPool({ workerPath: new URL('get-hash-worker.js', import.meta.url).pathname, autoClose: false });
 
-  const hashes = new Map();
-  const hashesBatch = 5_000;
-  const emitBatch = 500;
+    const hashes = new Map();
+    const hashesBatch = 5_000;
+    const emitBatch = 500;
 
-  let matchers = [];
-  let count = 0;
-  let latestInc;
-  let missingHash;
-  let requestedHashesCount = 0;
+    let matchers = [];
+    let count = 0;
+    let latestInc;
+    let missingHash;
+    let requestedHashesCount = 0;
 
-  const runIteration = inc => {
-    if (!hashes.has(inc)) {
-      // Pause iterations until hash is found
-      missingHash = inc;
-      return;
-    }
-
-    const hash = hashes.get(inc);
-    matchers.forEach(matcher => {
-      if (count < 64 && !matcher.done && inc <= matcher.until && matcher.regex.test(hash)) {
-        count += 1;
-        latestInc = matcher.inc;
-        matcher.done = true;
+    const runIteration = inc => {
+      if (!hashes.has(inc)) {
+        // Pause iterations until hash is found
+        missingHash = inc;
+        return;
       }
-    });
 
-    let match = trippleRe.exec(hash);
-    if (match) {
-      matchers.push({ regex: new RegExp(`${match[1]}{5}`), until: inc + 1000, hash, inc });
-    }
-
-    if (count >= 63) {
-      pool.close();
-      resolve(latestInc);
-    } else {
-      // Request next batch of hashes
-      if (requestedHashesCount - inc < 100) {
-        // eslint-disable-next-line no-use-before-define
-        requestHashes();
-      }
-      setImmediate(() => runIteration(inc + 1));
-    }
-  };
-
-  const requestHashes = () => {
-    const start = requestedHashesCount;
-    // Do that in batches
-    requestedHashesCount = start + hashesBatch;
-
-    for (let i = start; i < requestedHashesCount; i += emitBatch) {
-      const inc = i;
-      pool.runTask({ input, start: inc, end: inc + emitBatch }, calculatedHashes => {
-        calculatedHashes.forEach((hash, pos) => {
-          hashes.set(inc + pos, hash);
-        });
-
-        if (missingHash != null) {
-          const hash = missingHash;
-          missingHash = null;
-          // Try to continue iterations
-          runIteration(hash);
+      const hash = hashes.get(inc);
+      matchers.forEach(matcher => {
+        if (count < 64 && !matcher.done && inc <= matcher.until && matcher.regex.test(hash)) {
+          count += 1;
+          latestInc = matcher.inc;
+          matcher.done = true;
         }
       });
-    }
-  };
 
-  requestHashes();
+      let match = trippleRe.exec(hash);
+      if (match) {
+        matchers.push({ regex: new RegExp(`${match[1]}{5}`), until: inc + 1000, hash, inc });
+      }
 
-  // Start iterations
-  runIteration(0);
-});
+      if (count >= 63) {
+        pool.close();
+        resolve(latestInc);
+      } else {
+        // Request next batch of hashes
+        if (requestedHashesCount - inc < 100) {
+          // eslint-disable-next-line no-use-before-define
+          requestHashes();
+        }
+        setImmediate(() => runIteration(inc + 1));
+      }
+    };
+
+    const requestHashes = () => {
+      const start = requestedHashesCount;
+      // Do that in batches
+      requestedHashesCount = start + hashesBatch;
+
+      for (let i = start; i < requestedHashesCount; i += emitBatch) {
+        const inc = i;
+        pool.runTask({ input, start: inc, end: inc + emitBatch }, calculatedHashes => {
+          calculatedHashes.forEach((hash, pos) => {
+            hashes.set(inc + pos, hash);
+          });
+
+          if (missingHash != null) {
+            const hash = missingHash;
+            missingHash = null;
+            // Try to continue iterations
+            runIteration(hash);
+          }
+        });
+      }
+    };
+
+    requestHashes();
+
+    // Start iterations
+    runIteration(0);
+  });

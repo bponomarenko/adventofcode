@@ -59,20 +59,23 @@ const findAllNodes = (grid, withSlopes) => {
       [x, y] = [nx, ny];
     }
   }
-  const entries = Object.entries(nodes)
-    .map(([name, nextNodes]) => [name, Array.from(nextNodes.entries()).map(([n, l]) => ({ node: n, length: l }))]);
+  const entries = Object.entries(nodes).map(([name, nextNodes]) => [name, Array.from(nextNodes.entries()).map(([n, l]) => ({ node: n, length: l }))]);
   return Object.fromEntries(entries);
 };
 
 const sumAllNodes = nodes => {
   const memo = new Set();
-  return Object.entries(nodes).flatMap(([start, nextNodes]) => nextNodes.map(({ node, length }) => {
-    if (memo.has(`${start}-${node}`)) {
-      return 0;
-    }
-    memo.add(`${start}-${node}`).add(`${node}-${start}`);
-    return length;
-  })).sum();
+  return Object.entries(nodes)
+    .flatMap(([start, nextNodes]) =>
+      nextNodes.map(({ node, length }) => {
+        if (memo.has(`${start}-${node}`)) {
+          return 0;
+        }
+        memo.add(`${start}-${node}`).add(`${node}-${start}`);
+        return length;
+      }),
+    )
+    .sum();
 };
 
 const findLongestPath = (grid, withSlopes) => {
@@ -81,7 +84,10 @@ const findLongestPath = (grid, withSlopes) => {
   const allNodes = sumAllNodes(nodes);
   const finish = `${grid[0].length - 2},${grid.length - 1}`;
   const lastIntersection = Object.entries(nodes).find(([, nextNodes]) => nextNodes.some(({ node }) => node === finish))[0];
-  const queue = new BinaryHeap(state => allNodes - state.length, state => state.node);
+  const queue = new BinaryHeap(
+    state => allNodes - state.length,
+    state => state.node,
+  );
   queue.push({ node: '1,0', path: [], length: 0, remaining: allNodes, eliminated: new Set() });
 
   // Find the longest path through the graph
@@ -108,7 +114,7 @@ const findLongestPath = (grid, withSlopes) => {
 
     // 3. Find next states
     nodes[state.node].forEach(({ node, length }) => {
-      if (state.path.includes(node) || (state.node === lastIntersection && node !== finish) || (state.length + length + remaining) < maxLength) {
+      if (state.path.includes(node) || (state.node === lastIntersection && node !== finish) || state.length + length + remaining < maxLength) {
         return;
       }
       queue.push({ node, path: state.path.concat(node), length: state.length + length, remaining, eliminated });

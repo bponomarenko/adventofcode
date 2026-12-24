@@ -68,7 +68,11 @@ const getLimits = (limits, pos) => [
 export const part2 = input => {
   const tiles = new Map();
   const adjacentTiles = new Map();
-  let limits = [[0, 0], [0, 0], [0, 0]];
+  let limits = [
+    [0, 0],
+    [0, 0],
+    [0, 0],
+  ];
 
   input.forEach(direction => {
     const matches = direction.matchAll(directionRe);
@@ -106,12 +110,12 @@ export const part2 = input => {
 
             // Only update limits for border tiles, to speed up execution
             if (
-              x === prevLimits[0][0] - 1
-              || x === prevLimits[0][1] + 1
-              || y === prevLimits[1][0] - 1
-              || y === prevLimits[1][1] + 1
-              || z === prevLimits[2][0] - 1
-              || z === prevLimits[2][1] + 1
+              x === prevLimits[0][0] - 1 ||
+              x === prevLimits[0][1] + 1 ||
+              y === prevLimits[1][0] - 1 ||
+              y === prevLimits[1][1] + 1 ||
+              z === prevLimits[2][0] - 1 ||
+              z === prevLimits[2][1] + 1
             ) {
               limits = getLimits(limits, tile);
             }

@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(str => {
-  const [instruction, value] = str.split(' ');
-  return [instruction, +value];
-});
+export const formatInput = input =>
+  input.split('\n').map(str => {
+    const [instruction, value] = str.split(' ');
+    return [instruction, +value];
+  });
 
 export const part1 = instructions => {
   let acc = 0;
@@ -78,6 +79,6 @@ export const part2 = instructions => {
     } catch {
       // ignore
     }
-  // eslint-disable-next-line no-constant-condition
+    // eslint-disable-next-line no-constant-condition
   } while (true);
 };

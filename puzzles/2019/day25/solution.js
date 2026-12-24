@@ -2,7 +2,11 @@ import Intcode from '../intcode.js';
 
 export const formatInput = input => input;
 
-const toAscii = str => str.split('').map(char => char.charCodeAt(0)).concat(10);
+const toAscii = str =>
+  str
+    .split('')
+    .map(char => char.charCodeAt(0))
+    .concat(10);
 const roomRe = /.*==\s(.*)\s==[\s\S]*lead:\s((?:- .*\s)+)(?:[\s\S]*here:\s((?:- .*\s)+))?/;
 const finish = 'on the keypad at the main airlock."';
 
@@ -26,10 +30,21 @@ const doMove = (intcode, cmd, doNotParse) => {
 
   // parse output
   const [, name, doors, items] = output.match(roomRe);
-  return [name, {
-    doors: Object.fromEntries(doors.split('\n').filter(Boolean).map(door => [door.slice(2)])),
-    items: items?.split('\n').filter(Boolean).map(item => item.slice(2)),
-  }];
+  return [
+    name,
+    {
+      doors: Object.fromEntries(
+        doors
+          .split('\n')
+          .filter(Boolean)
+          .map(door => [door.slice(2)]),
+      ),
+      items: items
+        ?.split('\n')
+        .filter(Boolean)
+        .map(item => item.slice(2)),
+    },
+  ];
 };
 
 const getUnexploredRoom = (rooms, name) => Object.entries(rooms[name].doors).find(door => !door[1])?.[0];
@@ -65,7 +80,7 @@ export const part1 = async input => {
   let securityMove;
   let currentRoom = start[0];
 
-  for (; ;) {
+  for (;;) {
     if (currentRoom === securityRoom) {
       securityMove = getUnexploredRoom(rooms, currentRoom);
       rooms[currentRoom].doors[securityMove] = securityRoom;

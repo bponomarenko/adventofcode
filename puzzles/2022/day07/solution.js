@@ -70,5 +70,7 @@ const getDirSizes = root => [root.size].concat(Object.values(root.dirs).flatMap(
 export const part2 = input => {
   const computer = runCommands(input);
   const toFree = computer.size - 40000000;
-  return getDirSizes(computer).sort((a, b) => a - b).find(size => size >= toFree);
+  return getDirSizes(computer)
+    .sort((a, b) => a - b)
+    .find(size => size >= toFree);
 };

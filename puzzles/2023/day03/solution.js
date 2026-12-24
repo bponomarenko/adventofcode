@@ -42,5 +42,4 @@ function* parts(schema, partType) {
 
 export const part1 = input => Array.from(parts(input)).flat().sum();
 
-export const part2 = input => Array.from(parts(input, '*'))
-  .sum(partNums => (partNums.length === 2 ? partNums.power() : 0));
+export const part2 = input => Array.from(parts(input, '*')).sum(partNums => (partNums.length === 2 ? partNums.power() : 0));

@@ -7,10 +7,11 @@ const cartsRe = /[><^v]/g;
 const directionsMap = { '<': 'l', '^': 'u', '>': 'r', v: 'd' };
 const directions = Object.values(directionsMap);
 
-const sortCarts = carts => carts.sort((c1, c2) => {
-  const dy = c1.y - c2.y;
-  return dy === 0 ? c1.x - c2.x : dy;
-});
+const sortCarts = carts =>
+  carts.sort((c1, c2) => {
+    const dy = c1.y - c2.y;
+    return dy === 0 ? c1.x - c2.x : dy;
+  });
 
 const parseMap = input => {
   const carts = [];

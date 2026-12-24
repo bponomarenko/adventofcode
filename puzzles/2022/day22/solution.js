@@ -41,19 +41,20 @@ const followThePath = (grid, path, getNextPos) => {
   return 1000 * (y + 1) + 4 * (x + 1) + directions.indexOf(dir);
 };
 
-export const part1 = ([grid, path]) => followThePath(grid, path, (x, y, dir) => {
-  switch (dir) {
-    case 'e':
-      return [[x + 1 >= grid[y].length ? grid[y].findIndex(tile => tile !== ' ') : x + 1, y], dir];
-    case 'w':
-      return [[x - 1 < 0 || grid[y][x - 1] === ' ' ? grid[y].length - 1 : x - 1, y], dir];
-    case 's':
-      return [[x, y + 1 >= grid.length || x >= grid[y + 1].length ? grid.findIndex(row => row[x] !== ' ') : y + 1], dir];
-    case 'n':
-      return [[x, y - 1 < 0 || grid[y - 1][x] === ' ' ? grid.findLastIndex(row => x < row.length) : y - 1], dir];
-  }
-  return null;
-});
+export const part1 = ([grid, path]) =>
+  followThePath(grid, path, (x, y, dir) => {
+    switch (dir) {
+      case 'e':
+        return [[x + 1 >= grid[y].length ? grid[y].findIndex(tile => tile !== ' ') : x + 1, y], dir];
+      case 'w':
+        return [[x - 1 < 0 || grid[y][x - 1] === ' ' ? grid[y].length - 1 : x - 1, y], dir];
+      case 's':
+        return [[x, y + 1 >= grid.length || x >= grid[y + 1].length ? grid.findIndex(row => row[x] !== ' ') : y + 1], dir];
+      case 'n':
+        return [[x, y - 1 < 0 || grid[y - 1][x] === ' ' ? grid.findLastIndex(row => x < row.length) : y - 1], dir];
+    }
+    return null;
+  });
 
 export const part2 = ([grid, path], isTest) => {
   const size = isTest ? 4 : 50;

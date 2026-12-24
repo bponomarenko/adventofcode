@@ -1,6 +1,9 @@
 export const formatInput = input => {
   const [, x1, x2, y1, y2] = input.match(/x=(-?\d+)\.\.(-?\d+), y=(-?\d+)\.\.(-?\d+)/);
-  return [[+x1, +x2], [+y1, +y2]];
+  return [
+    [+x1, +x2],
+    [+y1, +y2],
+  ];
 };
 
 const launchProbe = (vx, vy, dx, dy) => {
@@ -26,7 +29,7 @@ const launchProbe = (vx, vy, dx, dy) => {
     vy -= 1;
 
     // Check if we will never reach the target area
-    if ((vx === 0 && x < dx[0])) {
+    if (vx === 0 && x < dx[0]) {
       break;
     }
   } while (x + vx <= dx[1] && y + vy >= dy[0]);

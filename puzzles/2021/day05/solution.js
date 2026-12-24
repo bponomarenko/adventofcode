@@ -1,5 +1,4 @@
-export const formatInput = input => input.split('\n')
-  .map(line => line.split(' -> ').flatMap(coord => coord.split(',').map(Number)));
+export const formatInput = input => input.split('\n').map(line => line.split(' -> ').flatMap(coord => coord.split(',').map(Number)));
 
 const countLineCrosses = lines => {
   // Will store all the visits

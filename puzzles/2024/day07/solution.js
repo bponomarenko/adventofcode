@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [test, nums] = line.split(':');
-  return [+test, nums.trim().split(' ').map(Number).toReversed()];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [test, nums] = line.split(':');
+    return [+test, nums.trim().split(' ').map(Number).toReversed()];
+  });
 
 function* equationResults(test, withConcatenation, n1, ...nums) {
   if (nums.length) {
@@ -26,8 +27,8 @@ function* equationResults(test, withConcatenation, n1, ...nums) {
   }
 }
 
-const getCalibrationResult = (input, withConcatenation = false) => input
-  .sum(([test, nums]) => {
+const getCalibrationResult = (input, withConcatenation = false) =>
+  input.sum(([test, nums]) => {
     for (let res of equationResults(test, withConcatenation, ...nums)) {
       if (res === test) {
         return test;

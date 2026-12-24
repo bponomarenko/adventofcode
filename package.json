@@ -15,9 +15,7 @@
   "scripts": {
     "aoc": "aoc",
     "lint": "oxlint . --report-unused-disable-directives --fix",
-    "lint:check": "oxlint . --report-unused-disable-directives",
-    "format": "oxfmt --write .",
-    "format:check": "oxfmt --check ."
+    "format": "oxfmt --write ."
   },
   "repository": {
     "type": "git",

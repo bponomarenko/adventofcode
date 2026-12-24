@@ -22,7 +22,10 @@ const enhanceGrid = (grid, enhancements, size) => {
   const enchancedGrid = [];
   for (let y = 0; y < step; y += 1) {
     for (let x = 0; x < step; x += 1) {
-      const pattern = grid.slice(y * size, (y + 1) * size).map(row => row.slice(x * size, (x + 1) * size)).join('/');
+      const pattern = grid
+        .slice(y * size, (y + 1) * size)
+        .map(row => row.slice(x * size, (x + 1) * size))
+        .join('/');
       const enhancement = enhancements.get(pattern).split('/');
       if (x === 0) {
         enchancedGrid.push(...enhancement);

@@ -65,10 +65,11 @@ export const formatInput = input => {
   return groups;
 };
 
-const getSum = (groups, level) => groups
-  // remove garbage blocks
-  .filter(({ garbage }) => !garbage)
-  .sum(({ children }) => level + getSum(children, level + 1));
+const getSum = (groups, level) =>
+  groups
+    // remove garbage blocks
+    .filter(({ garbage }) => !garbage)
+    .sum(({ children }) => level + getSum(children, level + 1));
 
 export const part1 = input => getSum(input, 1);
 

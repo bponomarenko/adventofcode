@@ -1,6 +1,8 @@
-export const formatInput = input => input.split('\n')
-  .flatMap((row, y) => row.split('').map((tile, x) => (tile === '#' ? { pos: [x, y] } : null)))
-  .filter(Boolean);
+export const formatInput = input =>
+  input
+    .split('\n')
+    .flatMap((row, y) => row.split('').map((tile, x) => (tile === '#' ? { pos: [x, y] } : null)))
+    .filter(Boolean);
 
 const getNewPosition = (elves, directions, [x, y]) => {
   const moveOptions = [

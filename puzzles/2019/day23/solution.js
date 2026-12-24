@@ -3,14 +3,17 @@ import Intcode from '../intcode.js';
 export const formatInput = input => input;
 
 export const part1 = input => {
-  const comps = new Array(50).fill(null).map((_, i) => new Intcode(input, {
-    autoRun: false,
-    runTick: true,
-    input: [i],
-    inputFallback: () => -1,
-  }));
+  const comps = new Array(50).fill(null).map(
+    (_, i) =>
+      new Intcode(input, {
+        autoRun: false,
+        runTick: true,
+        input: [i],
+        inputFallback: () => -1,
+      }),
+  );
 
-  for (; ;) {
+  for (;;) {
     for (const comp of comps) {
       comp.run();
 
@@ -50,7 +53,7 @@ export const part2 = async input => {
 
   let nat;
   let recovery;
-  for (; ;) {
+  for (;;) {
     let idle = true;
 
     for (const comp of comps) {

@@ -1,4 +1,12 @@
-export const formatInput = input => input.split('\n\n').map(block => block.split('\n').map(row => row.split(': ')[1].split(', ').map(line => +line.slice(2))));
+export const formatInput = input =>
+  input.split('\n\n').map(block =>
+    block.split('\n').map(row =>
+      row
+        .split(': ')[1]
+        .split(', ')
+        .map(line => +line.slice(2)),
+    ),
+  );
 
 const countTokens = (a, b, p) => {
   const minB = (p[0] * a[1] - a[0] * p[1]) / (b[0] * a[1] - a[0] * b[1]);
@@ -11,4 +19,11 @@ const countTokens = (a, b, p) => {
 
 export const part1 = input => input.sum(params => countTokens(...params));
 
-export const part2 = input => input.sum(([a, b, p]) => countTokens(a, b, p.map(num => num + 10000000000000)));
+export const part2 = input =>
+  input.sum(([a, b, p]) =>
+    countTokens(
+      a,
+      b,
+      p.map(num => num + 10000000000000),
+    ),
+  );

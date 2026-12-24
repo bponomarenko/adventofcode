@@ -1,9 +1,12 @@
-export const formatInput = input => input.split('\n')
-  .map(line => line.split(' ').filter(Boolean).map(v => +v));
+export const formatInput = input =>
+  input.split('\n').map(line =>
+    line
+      .split(' ')
+      .filter(Boolean)
+      .map(v => +v),
+  );
 
-export const part1 = input => input
-  .filter(([a, b, c]) => (a + b > c) && (b + c > a) && (a + c > b))
-  .length;
+export const part1 = input => input.filter(([a, b, c]) => a + b > c && b + c > a && a + c > b).length;
 
 export const part2 = input => {
   const triangles = [];
@@ -16,5 +19,5 @@ export const part2 = input => {
       stack = [[], [], []];
     }
   });
-  return triangles.filter(([a, b, c]) => (a + b > c) && (b + c > a) && (a + c > b)).length;
+  return triangles.filter(([a, b, c]) => a + b > c && b + c > a && a + c > b).length;
 };

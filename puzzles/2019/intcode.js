@@ -69,11 +69,7 @@ export default class Intcode {
       const instruction = this.#program[this.#addr];
       this.#parsedInstruction = {
         opcode: instruction % 100,
-        modes: [
-          Math.floor((instruction % 1000) / 100),
-          Math.floor((instruction % 10000) / 1000),
-          Math.floor((instruction % 100000) / 10000),
-        ],
+        modes: [Math.floor((instruction % 1000) / 100), Math.floor((instruction % 10000) / 1000), Math.floor((instruction % 100000) / 10000)],
       };
     }
     return this.#parsedInstruction;

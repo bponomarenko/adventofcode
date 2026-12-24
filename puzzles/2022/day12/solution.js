@@ -4,23 +4,26 @@ export const formatInput = input => {
   const rows = input.split('\n');
   let start;
   let end;
-  const grid = rows.map((row, y) => row.split('').map((char, x) => {
-    if (char === 'S') {
-      start = [x, y];
-      return 0;
-    }
-    if (char === 'E') {
-      end = [x, y];
-      return 25;
-    }
-    return char.charCodeAt(0) - 97;
-  }));
+  const grid = rows.map((row, y) =>
+    row.split('').map((char, x) => {
+      if (char === 'S') {
+        start = [x, y];
+        return 0;
+      }
+      if (char === 'E') {
+        end = [x, y];
+        return 25;
+      }
+      return char.charCodeAt(0) - 97;
+    }),
+  );
   return { start, end, grid };
 };
 
-const getMoveOptions = (grid, [x, y]) => getStraightAdjacent(y, x, [0, grid.length - 1], [0, grid[0].length - 1])
-  .map(node => node.reverse())
-  .filter(node => grid[y][x] - grid[node[1]][node[0]] <= 1);
+const getMoveOptions = (grid, [x, y]) =>
+  getStraightAdjacent(y, x, [0, grid.length - 1], [0, grid[0].length - 1])
+    .map(node => node.reverse())
+    .filter(node => grid[y][x] - grid[node[1]][node[0]] <= 1);
 
 const findShortestPath = (grid, start, isFinish) => {
   const queue = [{ tail: start, length: 1 }];

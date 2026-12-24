@@ -35,8 +35,17 @@ export const part2 = input => {
       // Mark as "visited"
       visited.add(`${x}-${y}`);
     }
-    return size + getStraightAdjacent(x, y, ...limits).filter(isNotBorder).reduce((acc, point) => acc + getSize(point), 0);
+    return (
+      size +
+      getStraightAdjacent(x, y, ...limits)
+        .filter(isNotBorder)
+        .reduce((acc, point) => acc + getSize(point), 0)
+    );
   };
 
-  return lowPoints.map(getSize).sort((a, b) => a - b).slice(-3).power();
+  return lowPoints
+    .map(getSize)
+    .sort((a, b) => a - b)
+    .slice(-3)
+    .power();
 };

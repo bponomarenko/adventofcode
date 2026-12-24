@@ -32,7 +32,7 @@ const countPlots = (grid, start, steps) => {
       if (even) {
         plots.add(`${dx},${dy}`);
       }
-      if ((dx % width) === 0 && (dy % height) === 0 && dx === dy && dx > width) {
+      if (dx % width === 0 && dy % height === 0 && dx === dy && dx > width) {
         if (snapshots.length < 3 && snapshots.every(([, , value]) => value !== dx)) {
           snapshots.push([steps, plots.size, dx]);
 

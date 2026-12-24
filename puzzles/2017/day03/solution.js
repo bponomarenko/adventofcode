@@ -19,15 +19,15 @@ export const part1 = input => {
     start += sideSize - 1;
   }
   // Calculate amount of steps from the center of the outer side to the number from input
-  const travel = Math.abs(start + ((sideSize - 1) / 2) - input);
+  const travel = Math.abs(start + (sideSize - 1) / 2 - input);
   // Return total amount of steps
   return distance + travel;
 };
 
 const directions = ['e', 'n', 'w', 's'];
 
-const getSum = (field, { x, y }) => getAdjacent(x, y, [0, field[0].length - 1], [0, field.length - 1])
-  .reduce((sum, [nx, ny]) => sum + field[ny][nx], 0);
+const getSum = (field, { x, y }) =>
+  getAdjacent(x, y, [0, field[0].length - 1], [0, field.length - 1]).reduce((sum, [nx, ny]) => sum + field[ny][nx], 0);
 
 const getLeftPos = ({ x, y, dir }) => getRelativeCoord(x, y, changeDirection(dir, -90));
 

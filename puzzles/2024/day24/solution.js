@@ -2,17 +2,21 @@ export const formatInput = input => {
   const [wires, gates] = input.split('\n\n');
   const output = [];
   return [
-    new Map(wires.split('\n').map(wire => {
-      const [name, signal] = wire.split(': ');
-      return [name, [+signal, []]];
-    })),
-    new Map(gates.split('\n').map(gate => {
-      const [params, out] = gate.split(' -> ');
-      if (out.startsWith('z')) {
-        output.push(out);
-      }
-      return [out, params.split(' ')];
-    })),
+    new Map(
+      wires.split('\n').map(wire => {
+        const [name, signal] = wire.split(': ');
+        return [name, [+signal, []]];
+      }),
+    ),
+    new Map(
+      gates.split('\n').map(gate => {
+        const [params, out] = gate.split(' -> ');
+        if (out.startsWith('z')) {
+          output.push(out);
+        }
+        return [out, params.split(' ')];
+      }),
+    ),
     output.toSorted(),
   ];
 };
@@ -53,7 +57,14 @@ const getSignal = (reg, wires, gates, stack = []) => {
   return wires.get(reg);
 };
 
-export const part1 = ([wires, gates, out]) => parseInt(out.toReversed().map(reg => getSignal(reg, wires, gates)[0]).join(''), 2);
+export const part1 = ([wires, gates, out]) =>
+  parseInt(
+    out
+      .toReversed()
+      .map(reg => getSignal(reg, wires, gates)[0])
+      .join(''),
+    2,
+  );
 
 const key = (name, i) => `${name}${String(i).padStart(2, '0')}`;
 

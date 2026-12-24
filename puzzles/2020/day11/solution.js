@@ -52,13 +52,12 @@ const lookupDirection = (seats, row, i, getNextPos) => {
     if (seat === '#') {
       return 1;
     }
-  // eslint-disable-next-line no-constant-condition
+    // eslint-disable-next-line no-constant-condition
   } while (true);
 };
 
 const adjacentDirections = ['w', 'e', 'n', 's', 'nw', 'ne', 'sw', 'se'];
-const countVisibleSeats = (seats, x, y) => adjacentDirections
-  .sum(dir => lookupDirection(seats, y, x, (r, s) => getRelativeCoord(r, s, dir)));
+const countVisibleSeats = (seats, x, y) => adjacentDirections.sum(dir => lookupDirection(seats, y, x, (r, s) => getRelativeCoord(r, s, dir)));
 
 const doRound2 = seats => {
   const prevSeats = Array.from(seats, row => Array.from(row));

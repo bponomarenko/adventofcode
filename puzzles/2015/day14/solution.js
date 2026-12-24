@@ -1,17 +1,18 @@
 const re = /^.*\s(?<speed>\d+).*\s(?<duration>\d+).*\s(?<cooldown>\d+)/;
 
-export const formatInput = input => input.split('\n').map(str => {
-  const values = re.exec(str).groups;
-  return {
-    speed: +values.speed,
-    duration: +values.duration,
-    cooldown: +values.cooldown,
-    total: 0,
-    running: true,
-    breakpoint: +values.duration,
-    score: 0,
-  };
-});
+export const formatInput = input =>
+  input.split('\n').map(str => {
+    const values = re.exec(str).groups;
+    return {
+      speed: +values.speed,
+      duration: +values.duration,
+      cooldown: +values.cooldown,
+      total: 0,
+      running: true,
+      breakpoint: +values.duration,
+      score: 0,
+    };
+  });
 
 const seconds = 2503;
 

@@ -1,10 +1,11 @@
 const isNumeric = value => !Number.isNaN(+value);
 const isNumber = value => typeof value === 'number';
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [cmd, arg1, arg2] = line.split(' ');
-  return [cmd, isNumeric(arg1) ? +arg1 : arg1, arg2 && isNumeric(arg2) ? +arg2 : arg2];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [cmd, arg1, arg2] = line.split(' ');
+    return [cmd, isNumeric(arg1) ? +arg1 : arg1, arg2 && isNumeric(arg2) ? +arg2 : arg2];
+  });
 
 const findAnswer = (input, initialValue, limit) => {
   const registers = { a: initialValue, b: 0, c: 0, d: 0 };

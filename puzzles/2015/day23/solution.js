@@ -1,9 +1,10 @@
 const re = /^(?<instr>\w{3})( (?<reg>[a-z]),?)?( (?<value>[+-]\d+))?$/;
 
-export const formatInput = input => input.split('\n').map(line => {
-  const { instr, reg, value } = re.exec(line).groups;
-  return [instr, reg ?? null, value ? +value : null];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const { instr, reg, value } = re.exec(line).groups;
+    return [instr, reg ?? null, value ? +value : null];
+  });
 
 const findRegisterB = (input, regs) => {
   let i = 0;

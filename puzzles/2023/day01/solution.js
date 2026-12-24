@@ -8,12 +8,15 @@ const getTwoDigitNum = str => {
 
 export const part1 = input => input.sum(getTwoDigitNum);
 
-const digits = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
-  .map((digit, index) => [digit, `${digit.at(0)}${index + 1}${digit.at(-1)}`]);
+const digits = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'].map((digit, index) => [
+  digit,
+  `${digit.at(0)}${index + 1}${digit.at(-1)}`,
+]);
 
-export const part2 = input => input.sum(line => {
-  digits.forEach(([digit, replace]) => {
-    line = line.replaceAll(digit, replace);
+export const part2 = input =>
+  input.sum(line => {
+    digits.forEach(([digit, replace]) => {
+      line = line.replaceAll(digit, replace);
+    });
+    return getTwoDigitNum(line);
   });
-  return getTwoDigitNum(line);
-});

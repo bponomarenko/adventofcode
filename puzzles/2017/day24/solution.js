@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [a, b] = line.split('/');
-  return [+a, +b];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [a, b] = line.split('/');
+    return [+a, +b];
+  });
 
 const findStrongestBridge = (bridge, parts, checkLength) => {
   let max = [0, 0]; // [length, strength]

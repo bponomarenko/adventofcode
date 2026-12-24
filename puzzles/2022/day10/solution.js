@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [type, value] = line.split(' ');
-  return [type, +value];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [type, value] = line.split(' ');
+    return [type, +value];
+  });
 
 const runClockCircuit = (instructions, count, callback) => {
   let x = 1;

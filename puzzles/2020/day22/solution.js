@@ -1,7 +1,13 @@
 export const formatInput = input => {
   const [p1, p2] = input.split('\n\n');
-  const player1 = p1.split('\n').slice(1).map(card => +card);
-  const player2 = p2.split('\n').slice(1).map(card => +card);
+  const player1 = p1
+    .split('\n')
+    .slice(1)
+    .map(card => +card);
+  const player2 = p2
+    .split('\n')
+    .slice(1)
+    .map(card => +card);
   return { player1, player2 };
 };
 

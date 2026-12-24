@@ -31,13 +31,28 @@ export const part1 = positions => {
 
 // After 3 rolls there would be 27 variatoins but with similar results
 // This array contains variations with count of times the same it would result with the same value
-const diceRolls = [[3, 1], [4, 3], [5, 6], [6, 7], [7, 6], [8, 3], [9, 1]];
+const diceRolls = [
+  [3, 1],
+  [4, 3],
+  [5, 6],
+  [6, 7],
+  [7, 6],
+  [8, 3],
+  [9, 1],
+];
 
 export const part2 = ([p1, p2]) => {
   // Queue of all possible game variations
-  const queue = [{
-    p1, p2, s1: 0, s2: 0, firstPlayer: true, count: 1,
-  }];
+  const queue = [
+    {
+      p1,
+      p2,
+      s1: 0,
+      s2: 0,
+      firstPlayer: true,
+      count: 1,
+    },
+  ];
   let winCounts = [0, 0];
 
   while (queue.length) {

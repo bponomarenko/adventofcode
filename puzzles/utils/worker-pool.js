@@ -25,7 +25,7 @@ export default class WorkerPool extends EventEmitter {
   constructor(options) {
     super();
     this.workerPath = options?.workerPath;
-    this.threads = options?.threads || (os.cpus().length - 1);
+    this.threads = options?.threads || os.cpus().length - 1;
     this.workers = [];
     this.freeWorkers = [];
     this.tasks = [];

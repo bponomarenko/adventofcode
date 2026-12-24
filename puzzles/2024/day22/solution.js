@@ -1,6 +1,6 @@
 export const formatInput = input => input.split('\n').map(Number);
 
-const mix = (secret, num) => secret ^ num & 0xFFFFFF;
+const mix = (secret, num) => secret ^ (num & 0xffffff);
 
 const evolve = secret => {
   const changes = [];

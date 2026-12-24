@@ -1,31 +1,29 @@
 const lineRe = /^(on|off) x=(-?\d+)..(-?\d+),y=(-?\d+)..(-?\d+),z=(-?\d+)..(-?\d+)$/;
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [, instr, x1, x2, y1, y2, z1, z2] = line.match(lineRe);
-  return { on: instr === 'on', x: [+x1, +x2], y: [+y1, +y2], z: [+z1, +z2] };
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [, instr, x1, x2, y1, y2, z1, z2] = line.match(lineRe);
+    return { on: instr === 'on', x: [+x1, +x2], y: [+y1, +y2], z: [+z1, +z2] };
+  });
 
 // Make sure ranges are always specified from min to max
-const normalize = steps => steps.map(({ on, x, y, z }) => {
-  if (x[0] > x[1]) {
-    x.reverse();
-  }
-  if (y[0] > y[1]) {
-    y.reverse();
-  }
-  if (y[0] > y[1]) {
-    y.reverse();
-  }
-  return { on, x, y, z };
-});
+const normalize = steps =>
+  steps.map(({ on, x, y, z }) => {
+    if (x[0] > x[1]) {
+      x.reverse();
+    }
+    if (y[0] > y[1]) {
+      y.reverse();
+    }
+    if (y[0] > y[1]) {
+      y.reverse();
+    }
+    return { on, x, y, z };
+  });
 
 // Checks if two cuboid intersecting
-const intersecting = (c1, c2) => c2.x[0] <= c1.x[1]
-  && c1.x[0] <= c2.x[1]
-  && c2.y[0] <= c1.y[1]
-  && c1.y[0] <= c2.y[1]
-  && c2.z[0] <= c1.z[1]
-  && c1.z[0] <= c2.z[1];
+const intersecting = (c1, c2) =>
+  c2.x[0] <= c1.x[1] && c1.x[0] <= c2.x[1] && c2.y[0] <= c1.y[1] && c1.y[0] <= c2.y[1] && c2.z[0] <= c1.z[1] && c1.z[0] <= c2.z[1];
 
 // Returns intersection between two cuboids
 const intersection = (c1, c2) => ({
@@ -91,7 +89,7 @@ const reboot = input => {
           i -= 1;
           break;
         } else {
-        // split one of the previous cubes
+          // split one of the previous cubes
           const cubes = split(prevCube, intersection(cube, prevCube));
           // amount of the increase in steps size
           const increase = cubes.length - 1;
@@ -110,7 +108,7 @@ const reboot = input => {
       i -= 1;
     }
   }
-  return steps.reduce((acc, { x, y, z }) => acc + ((x[1] - x[0] + 1) * (y[1] - y[0] + 1) * (z[1] - z[0] + 1)), 0);
+  return steps.reduce((acc, { x, y, z }) => acc + (x[1] - x[0] + 1) * (y[1] - y[0] + 1) * (z[1] - z[0] + 1), 0);
 };
 
 export const part1 = input => {

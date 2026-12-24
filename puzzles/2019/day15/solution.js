@@ -10,12 +10,14 @@ const getDroidMoves = (x, y) => [
 ];
 
 const navigateDroidToOxygenSystem = input => {
-  const queue = [{
-    x: 0,
-    y: 0,
-    path: new Set(['0,0']),
-    droid: new Intcode(input, { autoRun: false }),
-  }];
+  const queue = [
+    {
+      x: 0,
+      y: 0,
+      path: new Set(['0,0']),
+      droid: new Intcode(input, { autoRun: false }),
+    },
+  ];
 
   while (queue.length) {
     const state = queue.shift();

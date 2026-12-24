@@ -2,15 +2,15 @@ import { getDistance } from '../../utils/grid.js';
 
 export const formatInput = input => {
   const [grid, num] = input.split('\n\n');
-  return [
-    grid.split('\n').map(line => line.split('')),
-    num ? +num : null,
-  ];
+  return [grid.split('\n').map(line => line.split('')), num ? +num : null];
 };
 
 const getSum = (grid, expansionSize) => {
   const emptyRows = grid.map((row, y) => (row.includes('#') ? -1 : y)).filter(num => num !== -1);
-  const emptyColumns = grid.rotateGrid(false).map((row, y) => (row.includes('#') ? -1 : y)).filter(num => num !== -1);
+  const emptyColumns = grid
+    .rotateGrid(false)
+    .map((row, y) => (row.includes('#') ? -1 : y))
+    .filter(num => num !== -1);
 
   // find galaxies
   const galaxies = grid.flatMap((row, y) => row.map((point, x) => (point === '#' ? [x, y] : null)).filter(Boolean));

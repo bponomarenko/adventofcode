@@ -16,10 +16,6 @@ export const formatInput = input => {
   return distributions;
 };
 
-export const part1 = distributions => distributions
-  .map(col => Array.from(col.entries()).sort(([, c1], [, c2]) => c2 - c1)[0][0])
-  .join('');
+export const part1 = distributions => distributions.map(col => Array.from(col.entries()).sort(([, c1], [, c2]) => c2 - c1)[0][0]).join('');
 
-export const part2 = distributions => distributions
-  .map(col => Array.from(col.entries()).sort(([, c1], [, c2]) => c1 - c2)[0][0])
-  .join('');
+export const part2 = distributions => distributions.map(col => Array.from(col.entries()).sort(([, c1], [, c2]) => c1 - c2)[0][0]).join('');

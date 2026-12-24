@@ -1,12 +1,13 @@
-export const formatInput = input => input.split('\n').map(line => {
-  if (line.startsWith('deal into')) {
-    return ['rev'];
-  }
-  if (line.startsWith('deal')) {
-    return ['inc', +line.split(' ').pop()];
-  }
-  return ['cut', +line.split(' ').pop()];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    if (line.startsWith('deal into')) {
+      return ['rev'];
+    }
+    if (line.startsWith('deal')) {
+      return ['inc', +line.split(' ').pop()];
+    }
+    return ['cut', +line.split(' ').pop()];
+  });
 
 const process = (instructions, index, size) => {
   instructions.forEach(([cmd, value]) => {
@@ -34,16 +35,18 @@ const process = (instructions, index, size) => {
 export const part1 = input => process(input, 2019, 10007);
 
 export const part2 = input => {
-  input = input.map(([cmd, value]) => {
-    switch (cmd) {
-      case 'cut':
-        return [cmd, -value];
-      case 'inc':
-        return ['rvd', value];
-      default:
-        return [cmd, value];
-    }
-  }).reverse();
+  input = input
+    .map(([cmd, value]) => {
+      switch (cmd) {
+        case 'cut':
+          return [cmd, -value];
+        case 'inc':
+          return ['rvd', value];
+        default:
+          return [cmd, value];
+      }
+    })
+    .reverse();
 
   let index = 2020;
   for (let i = 0; i < 101741582076661; i += 1) {

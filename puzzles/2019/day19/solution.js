@@ -16,8 +16,8 @@ export const part2 = input => {
   let y = 99;
   let x = 0;
 
-  for (; ;) {
-    for (; ;) {
+  for (;;) {
+    for (;;) {
       if (new Intcode(input, { input: [x, y] }).lastOutput === 0) {
         x += 1;
       } else {

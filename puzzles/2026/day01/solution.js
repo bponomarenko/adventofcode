@@ -5,7 +5,10 @@ const getTop3 = (input, reversed) => {
   input.forEach(n => {
     count.set(n, (count.get(n) ?? 0) + 1);
   });
-  return Array.from(count.entries()).toSorted((a, b) => (b[1] - a[1]) * (reversed ? -1 : 1)).slice(0, 3).map(n => n[0])
+  return Array.from(count.entries())
+    .toSorted((a, b) => (b[1] - a[1]) * (reversed ? -1 : 1))
+    .slice(0, 3)
+    .map(n => n[0])
     .mul();
 };
 

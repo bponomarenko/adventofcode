@@ -1,9 +1,14 @@
 export const formatInput = input => {
   const [template, rules] = input.split('\n\n');
-  return [template, new Map(rules.split('\n').map(rule => {
-    const [pair, insert] = rule.split(' -> ');
-    return [pair, [`${pair[0]}${insert}`, `${insert}${pair[1]}`]];
-  }))];
+  return [
+    template,
+    new Map(
+      rules.split('\n').map(rule => {
+        const [pair, insert] = rule.split(' -> ');
+        return [pair, [`${pair[0]}${insert}`, `${insert}${pair[1]}`]];
+      }),
+    ),
+  ];
 };
 
 const slidingWindows = (arr, size) => {

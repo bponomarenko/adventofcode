@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(line => {
-  const [hand, bid] = line.split(' ');
-  return [hand, +bid];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [hand, bid] = line.split(' ');
+    return [hand, +bid];
+  });
 
 const cards = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'];
 const types = ['five', 'four', 'fullHouse', 'three', 'twoPairs', 'pair', 'high'];
@@ -59,24 +60,27 @@ const getType = (str, withJoker) => {
 const cardsCount = cards.length;
 const getCardIndex = (card, withJoker) => (withJoker && card === joker ? cardsCount : cards.indexOf(card));
 
-const sortHands = withJoker => ([hand1, type1], [hand2, type2]) => {
-  if (type1 === type2) {
-    let sortResult = 0;
-    let index = 0;
-    while (sortResult === 0 && index < 5) {
-      sortResult = getCardIndex(hand1[index], withJoker) - getCardIndex(hand2[index], withJoker);
-      index += 1;
+const sortHands =
+  withJoker =>
+  ([hand1, type1], [hand2, type2]) => {
+    if (type1 === type2) {
+      let sortResult = 0;
+      let index = 0;
+      while (sortResult === 0 && index < 5) {
+        sortResult = getCardIndex(hand1[index], withJoker) - getCardIndex(hand2[index], withJoker);
+        index += 1;
+      }
+      return sortResult;
     }
-    return sortResult;
-  }
-  return types.indexOf(type1) - types.indexOf(type2);
-};
+    return types.indexOf(type1) - types.indexOf(type2);
+  };
 
-const getSortedBids = (input, withJoker) => input
-  .map(([hand, bid]) => [hand, getType(hand, withJoker), bid])
-  .sort(sortHands(withJoker))
-  .reverse()
-  .map(([, , bid], index) => bid * (index + 1));
+const getSortedBids = (input, withJoker) =>
+  input
+    .map(([hand, bid]) => [hand, getType(hand, withJoker), bid])
+    .sort(sortHands(withJoker))
+    .reverse()
+    .map(([, , bid], index) => bid * (index + 1));
 
 export const part1 = input => getSortedBids(input).sum();
 

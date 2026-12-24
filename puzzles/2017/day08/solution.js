@@ -20,7 +20,11 @@ export const formatInput = input => {
 };
 
 // Defines all registers as variables and appends condition
-const createExpression = (registers, condition) => Object.entries(registers).map(([reg, value]) => `const ${reg} = ${value}`).concat(condition).join(';');
+const createExpression = (registers, condition) =>
+  Object.entries(registers)
+    .map(([reg, value]) => `const ${reg} = ${value}`)
+    .concat(condition)
+    .join(';');
 
 export const part1 = input => {
   const registers = { ...input.registers };

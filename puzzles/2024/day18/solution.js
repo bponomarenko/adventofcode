@@ -10,7 +10,10 @@ export const formatInput = input => {
 const findShortestPath = (grid, [sx, sy], [ex, ey]) => {
   const limits = grid.gridLimits();
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.length, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.length,
+    state => state.hash,
+  );
   queue.push({ x: sx, y: sy, hash: `${sx},${sy}`, path: [`${sx},${sy}`] });
 
   while (queue.size) {
@@ -56,7 +59,10 @@ export const part1 = ([bytes, grid], isTest) => {
 
 export const part2 = ([bytes, grid]) => {
   const max = grid.length - 1;
-  const params = [[0, 0], [max, max]];
+  const params = [
+    [0, 0],
+    [max, max],
+  ];
   let path;
   while (bytes.length) {
     const [x, y] = bytes.shift();

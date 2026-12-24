@@ -1,12 +1,13 @@
 const productRe = /^(?<ingridients>.*) \(contains (?<allergens>.*)\)$/;
 
-export const formatInput = input => input.split('\n').map(food => {
-  const { ingridients, allergens } = productRe.exec(food).groups;
-  return {
-    ingridients: ingridients.split(' '),
-    allergens: allergens.split(', '),
-  };
-});
+export const formatInput = input =>
+  input.split('\n').map(food => {
+    const { ingridients, allergens } = productRe.exec(food).groups;
+    return {
+      ingridients: ingridients.split(' '),
+      allergens: allergens.split(', '),
+    };
+  });
 
 export const part1 = input => {
   const probabilities = new Map();

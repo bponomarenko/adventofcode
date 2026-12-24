@@ -24,9 +24,10 @@ const populateAdjacent = map => {
   adjacent = map.map((line, x) => line.map((char, y) => getStraightAdjacent(x, y, ...limits).filter(([dx, dy]) => map[dx][dy] !== '#')));
 };
 
-const getPositions = (count, map, x, y, dx, dy) => adjacent[x][y]
-  .filter(([x1, y1]) => (dx !== x1 || dy !== y1) && map[x1][y1] === '.')
-  .flatMap(([x1, y1]) => [[x1, y1, count]].concat(getPositions(count + 1, map, x1, y1, x, y)));
+const getPositions = (count, map, x, y, dx, dy) =>
+  adjacent[x][y]
+    .filter(([x1, y1]) => (dx !== x1 || dy !== y1) && map[x1][y1] === '.')
+    .flatMap(([x1, y1]) => [[x1, y1, count]].concat(getPositions(count + 1, map, x1, y1, x, y)));
 
 class Field {
   #notInPlace;
@@ -100,50 +101,55 @@ class Field {
   generateNextFields() {
     const fields = [];
 
-    this.map.forEach((line, x) => line.forEach((char, y) => {
-      // Can only move letters
-      if (char === '.' || char === '#') {
-        return;
-      }
-
-      // don't move char if it is on the finish column
-      if (x > 0 && this.countInvalidLetters(y) === 0) {
-        return;
-      }
-
-      // Find possible next fields
-      getPositions(1, this.map, x, y).forEach(([x1, y1, count]) => {
-        if (x === 0) {
-          // Can only move to own room from the hallway
-          if (x1 === 0 || finishY[char] !== y1) {
-            return;
-          }
-
-          // Can't move in the room when there is another letter
-          if (this.countInvalidLetters(y1) > 0) {
-            return;
-          }
-          // Don't stop above the empty field
-          if (x1 > 0 && x1 < this.size - 1 && this.map[x1 + 1][y] === '.') {
-            return;
-          }
-        } else if (x1 !== 0 || columnIndexesArr.includes(y1)) {
-          // Can only move to the hallway, but not right above the rooms
+    this.map.forEach((line, x) =>
+      line.forEach((char, y) => {
+        // Can only move letters
+        if (char === '.' || char === '#') {
           return;
         }
 
-        const newField = this.clone();
-        newField.move(char, x, y, x1, y1, count);
-        fields.push(newField);
-      });
-    }));
+        // don't move char if it is on the finish column
+        if (x > 0 && this.countInvalidLetters(y) === 0) {
+          return;
+        }
+
+        // Find possible next fields
+        getPositions(1, this.map, x, y).forEach(([x1, y1, count]) => {
+          if (x === 0) {
+            // Can only move to own room from the hallway
+            if (x1 === 0 || finishY[char] !== y1) {
+              return;
+            }
+
+            // Can't move in the room when there is another letter
+            if (this.countInvalidLetters(y1) > 0) {
+              return;
+            }
+            // Don't stop above the empty field
+            if (x1 > 0 && x1 < this.size - 1 && this.map[x1 + 1][y] === '.') {
+              return;
+            }
+          } else if (x1 !== 0 || columnIndexesArr.includes(y1)) {
+            // Can only move to the hallway, but not right above the rooms
+            return;
+          }
+
+          const newField = this.clone();
+          newField.move(char, x, y, x1, y1, count);
+          fields.push(newField);
+        });
+      }),
+    );
     return fields;
   }
 }
 
 const sortAmphipods = input => {
   const startField = new Field(input, 0);
-  const queue = new BinaryHeap(field => field.score, field => field.hash);
+  const queue = new BinaryHeap(
+    field => field.score,
+    field => field.hash,
+  );
   queue.push(startField);
   const visited = new Set([]);
 

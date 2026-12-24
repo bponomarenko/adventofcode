@@ -3,7 +3,10 @@ export const formatInput = input => {
   return {
     steps: +steps,
     moons: positions.split('\n').map(position => ({
-      pos: position.slice(1, -1).split(', ').map(coord => +coord.split('=')[1]),
+      pos: position
+        .slice(1, -1)
+        .split(', ')
+        .map(coord => +coord.split('=')[1]),
       vel: [0, 0, 0],
     })),
   };
@@ -71,8 +74,5 @@ const findStepsAxis = positions => {
   return steps * 2;
 };
 
-export const part2 = ({ moons }) => [
-  findStepsAxis(moons.map(({ pos }) => pos[0])),
-  findStepsAxis(moons.map(({ pos }) => pos[1])),
-  findStepsAxis(moons.map(({ pos }) => pos[2])),
-].lcm();
+export const part2 = ({ moons }) =>
+  [findStepsAxis(moons.map(({ pos }) => pos[0])), findStepsAxis(moons.map(({ pos }) => pos[1])), findStepsAxis(moons.map(({ pos }) => pos[2]))].lcm();

@@ -15,25 +15,25 @@ const getRoutes = cities => {
 
 export const formatInput = input => {
   const cities = new Set();
-  const routes = input
-    .split('\n')
-    .map(line => {
-      const { node1, node2, distance } = nodeRegex.exec(line).groups;
-      cities.add(node1);
-      cities.add(node2);
-      return { node1, node2, distance: +distance };
-    });
+  const routes = input.split('\n').map(line => {
+    const { node1, node2, distance } = nodeRegex.exec(line).groups;
+    cities.add(node1);
+    cities.add(node2);
+    return { node1, node2, distance: +distance };
+  });
   return [cities, routes];
 };
 
 export const part1 = ([cities, routes]) => {
-  const distances = getRoutes(Array.from(cities))
-    .map(route => route.reduce((acc, city, i) => (i > 0 ? acc + getDistance(routes, city, route[i - 1]) : acc), 0));
+  const distances = getRoutes(Array.from(cities)).map(route =>
+    route.reduce((acc, city, i) => (i > 0 ? acc + getDistance(routes, city, route[i - 1]) : acc), 0),
+  );
   return Math.min(...distances);
 };
 
 export const part2 = ([cities, routes]) => {
-  const distances = getRoutes(Array.from(cities))
-    .map(route => route.reduce((acc, city, i) => (i > 0 ? acc + getDistance(routes, city, route[i - 1]) : acc), 0));
+  const distances = getRoutes(Array.from(cities)).map(route =>
+    route.reduce((acc, city, i) => (i > 0 ? acc + getDistance(routes, city, route[i - 1]) : acc), 0),
+  );
   return Math.max(...distances);
 };

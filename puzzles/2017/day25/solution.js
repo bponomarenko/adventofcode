@@ -28,13 +28,16 @@ export const formatInput = input => {
     const oneMove = fns[6].endsWith('right.') ? 1 : -1;
     const oneNextStep = fns[7].slice(-2, -1);
 
-    return [name.slice(-2, -1), machine => {
-      if (machine.tape[machine.pos] === 1) {
-        stepFn(machine, oneValue, oneMove, oneNextStep);
-      } else {
-        stepFn(machine, zeroValue, zeroMove, zeroNextStep);
-      }
-    }];
+    return [
+      name.slice(-2, -1),
+      machine => {
+        if (machine.tape[machine.pos] === 1) {
+          stepFn(machine, oneValue, oneMove, oneNextStep);
+        } else {
+          stepFn(machine, zeroValue, zeroMove, zeroNextStep);
+        }
+      },
+    ];
   });
   return {
     pos: 0,

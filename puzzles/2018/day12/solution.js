@@ -27,7 +27,11 @@ const getNextGeneration = (plants, notes) => {
   return [nextLayout.slice(firstPlant, nextLayout.lastIndexOf('#') + 1).join(''), firstPlant - 3];
 };
 
-const getResult = (generation, index) => generation.split('').map((plant, i) => (plant === '#' ? i + index : 0)).sum();
+const getResult = (generation, index) =>
+  generation
+    .split('')
+    .map((plant, i) => (plant === '#' ? i + index : 0))
+    .sum();
 
 const getPlantGenerationsCount = (count, plants, notes) => {
   let generation = plants;

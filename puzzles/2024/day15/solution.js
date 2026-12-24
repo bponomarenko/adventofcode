@@ -4,12 +4,14 @@ export const formatInput = input => {
   const [p1, moves] = input.split('\n\n');
   const grid = p1.toGrid();
   let start;
-  grid.forEach((row, y) => row.forEach((char, x) => {
-    if (char === '@') {
-      start = [x, y];
-      grid[y][x] = '.';
-    }
-  }));
+  grid.forEach((row, y) =>
+    row.forEach((char, x) => {
+      if (char === '@') {
+        start = [x, y];
+        grid[y][x] = '.';
+      }
+    }),
+  );
   return [grid, start, moves.split('\n').flatMap(line => line.split('').map(getNormalisedDirection))];
 };
 
@@ -43,10 +45,12 @@ const canMove = (grid, sx, sy, dir) => {
     sx -= 1;
   }
   const [x, y] = getRelativeCoord(sx, sy, dir);
-  return grid[y][x] !== '#'
-    && grid[y][x + 1] !== '#'
-    && (grid[y][x] === '.' || canMove(grid, x, y, dir))
-    && (grid[y][x + 1] === '.' || grid[y][x + 1] === ']' || canMove(grid, x + 1, y, dir));
+  return (
+    grid[y][x] !== '#' &&
+    grid[y][x + 1] !== '#' &&
+    (grid[y][x] === '.' || canMove(grid, x, y, dir)) &&
+    (grid[y][x + 1] === '.' || grid[y][x + 1] === ']' || canMove(grid, x + 1, y, dir))
+  );
 };
 
 const moveBoxes = (grid, sx, sy, dir) => {

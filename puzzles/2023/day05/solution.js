@@ -16,7 +16,7 @@ export const part1 = ({ seeds, maps }) => {
     const { to, nums } = maps.find(({ from }) => from === type);
     seeds = seeds.map(seed => {
       const match = nums.find(([, source, length]) => seed >= source && seed < source + length);
-      return (match ? seed - match[1] + match[0] : seed);
+      return match ? seed - match[1] + match[0] : seed;
     });
     type = to;
   } while (type !== 'location');
@@ -46,13 +46,15 @@ const getNewRanges = (start, end, target, source, size) => {
 
 export const part2 = ({ seeds, maps }) => {
   // change to pairs
-  let seedRanges = seeds.map((seed, index) => {
-    if ((index + 1) % 2 === 0) {
-      const start = seeds[index - 1];
-      return [start, start + seed - 1];
-    }
-    return null;
-  }).filter(Boolean);
+  let seedRanges = seeds
+    .map((seed, index) => {
+      if ((index + 1) % 2 === 0) {
+        const start = seeds[index - 1];
+        return [start, start + seed - 1];
+      }
+      return null;
+    })
+    .filter(Boolean);
 
   let type = 'seed';
   do {
@@ -60,10 +62,10 @@ export const part2 = ({ seeds, maps }) => {
     for (let i = 0; i < seedRanges.length; i += 1) {
       const [start, end] = seedRanges[i];
       /**
-         * Find any overlaps with the current range.
-         * For overlap – calculate new range.
-         * For not-overlapping parts – define them as new sub-ranges, and try to find new ranges for them instead
-         */
+       * Find any overlaps with the current range.
+       * For overlap – calculate new range.
+       * For not-overlapping parts – define them as new sub-ranges, and try to find new ranges for them instead
+       */
       const match = nums.find(([, source, length]) => isOverlap(start, end, source, length));
       if (match) {
         const { newRange, remaining } = getNewRanges(start, end, ...match);

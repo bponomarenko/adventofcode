@@ -27,10 +27,12 @@ export const part1 = ([links]) => {
 export const part2 = ([links, pairs]) => {
   const hubs = [];
   pairs.forEach(([c1, c2]) => {
-    const computers = hubs.find(hub => hub.every(computer => {
-      const cLinks = links.get(computer);
-      return (computer === c1 || cLinks.includes(c1)) && (computer === c2 || cLinks.includes(c2));
-    }));
+    const computers = hubs.find(hub =>
+      hub.every(computer => {
+        const cLinks = links.get(computer);
+        return (computer === c1 || cLinks.includes(c1)) && (computer === c2 || cLinks.includes(c2));
+      }),
+    );
     if (computers) {
       computers.push(c1, c2);
     } else {

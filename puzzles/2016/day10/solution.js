@@ -43,13 +43,11 @@ export const part1 = instructions => {
       let match;
 
       // eslint-disable-next-line no-cond-assign
-      if (match = assignRe.exec(instruction)) {
+      if ((match = assignRe.exec(instruction))) {
         getBot(bots, match[2]).chips.push(+match[1]);
-      // eslint-disable-next-line no-cond-assign
-      } else if (match = transferRe.exec(instruction)) {
-        getBot(bots, match[1])
-          .instructions
-          .push(getInstruction(match[2] === 'bot', match[3], match[4] === 'bot', match[5]));
+        // eslint-disable-next-line no-cond-assign
+      } else if ((match = transferRe.exec(instruction))) {
+        getBot(bots, match[1]).instructions.push(getInstruction(match[2] === 'bot', match[3], match[4] === 'bot', match[5]));
       }
     }
   }
@@ -81,13 +79,11 @@ export const part2 = instructions => {
       let match;
 
       // eslint-disable-next-line no-cond-assign
-      if (match = assignRe.exec(instruction)) {
+      if ((match = assignRe.exec(instruction))) {
         getBot(bots, match[2]).chips.push(+match[1]);
-      // eslint-disable-next-line no-cond-assign
-      } else if (match = transferRe.exec(instruction)) {
-        getBot(bots, match[1])
-          .instructions
-          .push(getInstruction2(match[2] === 'bot', match[3], match[4] === 'bot', match[5]));
+        // eslint-disable-next-line no-cond-assign
+      } else if ((match = transferRe.exec(instruction))) {
+        getBot(bots, match[1]).instructions.push(getInstruction2(match[2] === 'bot', match[3], match[4] === 'bot', match[5]));
       }
     }
   }

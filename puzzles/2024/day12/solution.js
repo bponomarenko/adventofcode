@@ -39,18 +39,21 @@ const getAreaAndPerimeter = (grid, limits, start, visited) => {
 const getTotalPrice = (grid, cb) => {
   const visited = new Map();
   const limits = grid.gridLimits();
-  return grid.sum((row, y) => row.sum((char, x) => {
-    if (visited.has(`${x}-${y}`)) {
-      return 0;
-    }
-    return cb(x, y, char, limits, visited);
-  }));
+  return grid.sum((row, y) =>
+    row.sum((char, x) => {
+      if (visited.has(`${x}-${y}`)) {
+        return 0;
+      }
+      return cb(x, y, char, limits, visited);
+    }),
+  );
 };
 
-export const part1 = input => getTotalPrice(input, (x, y, _, limits, visited) => {
-  const [area, perimeter] = getAreaAndPerimeter(input, limits, [x, y], visited);
-  return area * perimeter;
-});
+export const part1 = input =>
+  getTotalPrice(input, (x, y, _, limits, visited) => {
+    const [area, perimeter] = getAreaAndPerimeter(input, limits, [x, y], visited);
+    return area * perimeter;
+  });
 
 const getLeftChar = (grid, dir, x, y) => {
   const [lx, ly] = getRelativeCoord(x, y, changeDirection(dir, -90));
@@ -76,7 +79,7 @@ const getSides = (grid, start, char, edges) => {
   do {
     const index = edges.findIndex(([hash]) => hash === pos.join('-'));
     if (index >= 0) {
-      const [,, points] = edges[index];
+      const [, , points] = edges[index];
       const pIndex = points.indexOf(changeDirection(dir, -90));
       if (pIndex !== -1) {
         points.splice(pIndex, 1);
@@ -101,12 +104,13 @@ const getSides = (grid, start, char, edges) => {
   return count;
 };
 
-export const part2 = input => getTotalPrice(input, (x, y, char, limits, visited) => {
-  let [area, , edges] = getAreaAndPerimeter(input, limits, [x, y], visited);
-  let totalSides = 0;
-  while (edges.length) {
-    const [, pos] = edges.find(([,, points]) => points.includes('n') || points.includes('e'));
-    totalSides += getSides(input, pos, char, edges);
-  }
-  return area * totalSides;
-});
+export const part2 = input =>
+  getTotalPrice(input, (x, y, char, limits, visited) => {
+    let [area, , edges] = getAreaAndPerimeter(input, limits, [x, y], visited);
+    let totalSides = 0;
+    while (edges.length) {
+      const [, pos] = edges.find(([, , points]) => points.includes('n') || points.includes('e'));
+      totalSides += getSides(input, pos, char, edges);
+    }
+    return area * totalSides;
+  });

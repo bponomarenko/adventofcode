@@ -18,21 +18,22 @@ export const part1 = input => {
   return coords.slice(1).join(',');
 };
 
-export const part2 = input => new Promise(resolve => {
-  const grid = fillGrid(input);
-  const pool = new WorkerPool({ workerPath: new URL('part2-worker.js', import.meta.url).pathname });
-  let coords = [-Infinity];
+export const part2 = input =>
+  new Promise(resolve => {
+    const grid = fillGrid(input);
+    const pool = new WorkerPool({ workerPath: new URL('part2-worker.js', import.meta.url).pathname });
+    let coords = [-Infinity];
 
-  pool.on('done', () => {
-    pool.close();
-    resolve(coords.slice(1).join(','));
-  });
-
-  for (let size = 1; size <= 300; size += 1) {
-    pool.runTask({ grid, size }, squareCoords => {
-      if (squareCoords[0] > coords[0]) {
-        coords = squareCoords;
-      }
+    pool.on('done', () => {
+      pool.close();
+      resolve(coords.slice(1).join(','));
     });
-  }
-});
+
+    for (let size = 1; size <= 300; size += 1) {
+      pool.runTask({ grid, size }, squareCoords => {
+        if (squareCoords[0] > coords[0]) {
+          coords = squareCoords;
+        }
+      });
+    }
+  });

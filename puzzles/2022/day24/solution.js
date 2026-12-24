@@ -4,41 +4,50 @@ import BinaryHeap from '../../utils/binary-heap.js';
 export const formatInput = input => {
   const lines = input.split('\n');
   const blizzards = { x: new Map(), y: new Map() };
-  lines.forEach((row, y) => row.split('').forEach((tile, x) => {
-    if (tile !== '#' && tile !== '.') {
-      const targetMap = tile === '>' || tile === '<' ? blizzards.y : blizzards.x;
-      const key = (tile === '>' || tile === '<' ? y : x) - 1;
-      if (!targetMap.has(key)) {
-        targetMap.set(key, []);
+  lines.forEach((row, y) =>
+    row.split('').forEach((tile, x) => {
+      if (tile !== '#' && tile !== '.') {
+        const targetMap = tile === '>' || tile === '<' ? blizzards.y : blizzards.x;
+        const key = (tile === '>' || tile === '<' ? y : x) - 1;
+        if (!targetMap.has(key)) {
+          targetMap.set(key, []);
+        }
+        targetMap.get(key).push({ x: x - 1, y: y - 1, type: tile });
       }
-      targetMap.get(key).push({ x: x - 1, y: y - 1, type: tile });
-    }
-  }));
+    }),
+  );
   return { blizzards, height: lines.length - 2, width: lines[0].length - 2 };
 };
 
-const willOverlap = (ex, ey, time, blizzards, w, h) => blizzards.some(({ x, y, type }) => {
-  switch (type) {
-    case '>':
-      return (x + time) % w === ex && y === ey;
-    case '<':
-      return w - ((w - 1 - x + time) % w) - 1 === ex && y === ey;
-    case '^':
-      return x === ex && h - ((h - 1 - y + time) % h) - 1 === ey;
-    case 'v':
-      return x === ex && (y + time) % h === ey;
-    default:
-      return false;
-  }
-});
+const willOverlap = (ex, ey, time, blizzards, w, h) =>
+  blizzards.some(({ x, y, type }) => {
+    switch (type) {
+      case '>':
+        return (x + time) % w === ex && y === ey;
+      case '<':
+        return w - ((w - 1 - x + time) % w) - 1 === ex && y === ey;
+      case '^':
+        return x === ex && h - ((h - 1 - y + time) % h) - 1 === ey;
+      case 'v':
+        return x === ex && (y + time) % h === ey;
+      default:
+        return false;
+    }
+  });
 
-const willHaveBlizzard = (ex, ey, time, { x, y }, w, h) => willOverlap(ex, ey, time, x.get(ex) ?? [], w, h)
-  || willOverlap(ex, ey, time, y.get(ey) ?? [], w, h);
+const willHaveBlizzard = (ex, ey, time, { x, y }, w, h) =>
+  willOverlap(ex, ey, time, x.get(ex) ?? [], w, h) || willOverlap(ex, ey, time, y.get(ey) ?? [], w, h);
 
 const findShortestPath = ([sx, sy], [fx, fy], startTime, { blizzards, width, height }) => {
-  const limits = [[0, width - 1], [0, height - 1]];
+  const limits = [
+    [0, width - 1],
+    [0, height - 1],
+  ];
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.time + getDistance([state.x, state.y], [fx, fy]), state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.time + getDistance([state.x, state.y], [fx, fy]),
+    state => state.hash,
+  );
   queue.push({ x: sx, y: sy, time: startTime, hash: `${startTime}|${sx},${sy}`, path: [] });
 
   let mins = Infinity;
@@ -63,7 +72,7 @@ const findShortestPath = ([sx, sy], [fx, fy], startTime, { blizzards, width, hei
     nextPositions.forEach(([x, y]) => {
       const time = state.time + 1;
       const hash = `${time}|${x},${y}`;
-      if (!visited.has(hash) && !queue.has({ hash }) && (time + getDistance([x, y], [fx, fy])) < mins) {
+      if (!visited.has(hash) && !queue.has({ hash }) && time + getDistance([x, y], [fx, fy]) < mins) {
         queue.push({ time, x, y, hash, path: state.path.concat(`${x},${y}`) });
       }
     });

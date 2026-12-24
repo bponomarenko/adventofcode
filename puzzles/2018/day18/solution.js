@@ -7,17 +7,19 @@ const countTreesAfterGenerations = async (grid, count) => {
   const limits = grid.gridLimits();
   let jumped = false;
   while (count > 0) {
-    grid = Array.from(grid, (row, y) => Array.from(row, (acre, x) => {
-      const adjacent = getAdjacent(x, y, ...limits).map(([dx, dy]) => grid[dy][dx]);
-      switch (acre) {
-        case '.':
-          return adjacent.filter(a => a === '|').length >= 3 ? '|' : acre;
-        case '|':
-          return adjacent.filter(a => a === '#').length >= 3 ? '#' : acre;
-        default:
-          return adjacent.includes('|') && adjacent.includes('#') ? acre : '.';
-      }
-    }));
+    grid = Array.from(grid, (row, y) =>
+      Array.from(row, (acre, x) => {
+        const adjacent = getAdjacent(x, y, ...limits).map(([dx, dy]) => grid[dy][dx]);
+        switch (acre) {
+          case '.':
+            return adjacent.filter(a => a === '|').length >= 3 ? '|' : acre;
+          case '|':
+            return adjacent.filter(a => a === '#').length >= 3 ? '#' : acre;
+          default:
+            return adjacent.includes('|') && adjacent.includes('#') ? acre : '.';
+        }
+      }),
+    );
     const hash = grid.map(row => row.join('')).join('\n');
     if (!jumped && memory.has(hash)) {
       count = (count % (memory.get(hash) - count)) - 1;

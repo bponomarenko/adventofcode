@@ -32,7 +32,4 @@ const applyFFT = (signal, offset = 0) => {
 export const part1 = signal => applyFFT(signal);
 
 // It should work, but of course Node.js can't handle it. Should come up with different approach to solve it
-export const part2 = signal => applyFFT(
-  new Array(10000).fill(signal).join(''),
-  +signal.slice(0, 7),
-);
+export const part2 = signal => applyFFT(new Array(10000).fill(signal).join(''), +signal.slice(0, 7));

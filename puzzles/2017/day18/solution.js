@@ -3,10 +3,11 @@ const parseValue = value => {
   return Number.isNaN(num) ? value : num;
 };
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [instruction, value1, value2] = line.split(' ');
-  return { instruction, value1: parseValue(value1), value2: parseValue(value2) };
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [instruction, value1, value2] = line.split(' ');
+    return { instruction, value1: parseValue(value1), value2: parseValue(value2) };
+  });
 
 export const part1 = input => {
   const registers = new Map();
@@ -42,7 +43,7 @@ export const part1 = input => {
           }
           break;
         default:
-        // Do nothing
+          // Do nothing
           break;
       }
       offset += 1;

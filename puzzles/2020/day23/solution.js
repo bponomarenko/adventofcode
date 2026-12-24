@@ -44,10 +44,11 @@ export const part2 = input => {
   for (let i = 0; i < 10_000_000; i += 1) {
     // Find next destination
     let destination = first - 1;
-    while (destination === 0
-      || destination === cups.get(first)
-      || destination === cups.get(cups.get(first))
-      || destination === cups.get(cups.get(cups.get(first)))
+    while (
+      destination === 0 ||
+      destination === cups.get(first) ||
+      destination === cups.get(cups.get(first)) ||
+      destination === cups.get(cups.get(cups.get(first)))
     ) {
       destination = destination <= 1 ? 1_000_000 : destination - 1;
     }

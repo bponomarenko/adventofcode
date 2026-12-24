@@ -14,39 +14,39 @@ export const part1 = input => {
   input.forEach(operation => {
     let match;
     // eslint-disable-next-line no-cond-assign
-    if (match = swapPosRe.exec(operation)) {
+    if ((match = swapPosRe.exec(operation))) {
       const pos1 = +match[1];
       const pos2 = +match[2];
       [pass[pos1], pass[pos2]] = [pass[pos2], pass[pos1]];
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = swapCharRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = swapCharRe.exec(operation))) {
       const pos1 = pass.indexOf(match[1]);
       const pos2 = pass.indexOf(match[2]);
       [pass[pos1], pass[pos2]] = [pass[pos2], pass[pos1]];
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateLeftRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateLeftRe.exec(operation))) {
       for (let i = 0; i < +match[1]; i += 1) {
         pass.push(pass.shift());
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateRightRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateRightRe.exec(operation))) {
       for (let i = 0; i < +match[1]; i += 1) {
         pass.unshift(pass.pop());
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateRe.exec(operation))) {
       let count = pass.indexOf(match[1]);
       count += 1 + (count >= 4 ? 1 : 0);
       for (let i = 0; i < count; i += 1) {
         pass.unshift(pass.pop());
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = reverseRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = reverseRe.exec(operation))) {
       const pos1 = +match[1];
       const pos2 = +match[2];
       pass.splice(pos1, pos2 - pos1 + 1, ...pass.slice(pos1, pos2 + 1).reverse());
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = moveRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = moveRe.exec(operation))) {
       pass.splice(+match[2], 0, pass.splice(+match[1], 1)[0]);
     }
   });
@@ -59,27 +59,27 @@ export const part2 = input => {
   input.reverse().forEach(operation => {
     let match;
     // eslint-disable-next-line no-cond-assign
-    if (match = swapPosRe.exec(operation)) {
+    if ((match = swapPosRe.exec(operation))) {
       const pos1 = +match[1];
       const pos2 = +match[2];
       [pass[pos1], pass[pos2]] = [pass[pos2], pass[pos1]];
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = swapCharRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = swapCharRe.exec(operation))) {
       const pos1 = pass.indexOf(match[1]);
       const pos2 = pass.indexOf(match[2]);
       [pass[pos1], pass[pos2]] = [pass[pos2], pass[pos1]];
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateLeftRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateLeftRe.exec(operation))) {
       for (let i = 0; i < +match[1]; i += 1) {
         pass.unshift(pass.pop());
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateRightRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateRightRe.exec(operation))) {
       for (let i = 0; i < +match[1]; i += 1) {
         pass.push(pass.shift());
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateRe.exec(operation))) {
       const index = pass.indexOf(match[1]);
       let count;
       if (index % 2 === 1) {
@@ -103,13 +103,13 @@ export const part2 = input => {
       for (let i = 0; i < count; i += 1) {
         pass.push(pass.shift());
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = reverseRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = reverseRe.exec(operation))) {
       const pos1 = +match[1];
       const pos2 = +match[2];
       pass.splice(pos1, pos2 - pos1 + 1, ...pass.slice(pos1, pos2 + 1).reverse());
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = moveRe.exec(operation)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = moveRe.exec(operation))) {
       pass.splice(+match[1], 0, pass.splice(+match[2], 1)[0]);
     }
   });

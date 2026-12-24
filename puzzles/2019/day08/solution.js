@@ -28,7 +28,9 @@ export const part2 = input => {
   const layers = getLayers(input, width, height).map(layer => layer.split(''));
   const arr = Array(width * height).fill(null);
 
-  const result = layers.reduce((finalLayer, layer) => finalLayer.map((char, index) => (!char && layer[index] !== '2' ? layer[index] : char)), arr).join('');
+  const result = layers
+    .reduce((finalLayer, layer) => finalLayer.map((char, index) => (!char && layer[index] !== '2' ? layer[index] : char)), arr)
+    .join('');
 
   for (let i = 0; i < result.length; i += width) {
     // Print ASCII art with the answer on the screen this time!

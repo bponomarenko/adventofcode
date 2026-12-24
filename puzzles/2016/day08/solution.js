@@ -8,15 +8,15 @@ export const formatInput = input => {
   input.split('\n').forEach(instruction => {
     let match;
     // eslint-disable-next-line no-cond-assign
-    if (match = rectRe.exec(instruction)) {
+    if ((match = rectRe.exec(instruction))) {
       // Rect
       for (let x = 0; x < +match[1]; x += 1) {
         for (let y = 0; y < +match[2]; y += 1) {
           screen[y][x] = true;
         }
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateColRe.exec(instruction)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateColRe.exec(instruction))) {
       // Rotate column
       const x = +match[1];
       const clone = screen.map(row => Array.from(row));
@@ -24,8 +24,8 @@ export const formatInput = input => {
       for (let y = 0; y < maxY; y += 1) {
         screen[y][x] = clone[(y - match[2] + maxY) % maxY][x];
       }
-    // eslint-disable-next-line no-cond-assign
-    } else if (match = rotateRowRe.exec(instruction)) {
+      // eslint-disable-next-line no-cond-assign
+    } else if ((match = rotateRowRe.exec(instruction))) {
       // Rotate row
       const y = +match[1];
       const clone = Array.from(screen[y]);

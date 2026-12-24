@@ -12,7 +12,7 @@ export const formatInput = input => {
     const op = (value, divide = true) => {
       const val1 = arg1 === null ? value : arg1;
       const val2 = arg2 === null ? value : arg2;
-      const newValue = (operation === '*') ? val1 * val2 : val1 + val2;
+      const newValue = operation === '*' ? val1 * val2 : val1 + val2;
       // Trick to avoid large numbers - use common denominator to divide by final number
       return divide ? Math.floor(newValue / 3) : newValue % commonDiv;
     };

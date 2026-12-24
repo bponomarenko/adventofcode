@@ -32,7 +32,10 @@ export const part2 = input => {
     const line1 = input[i];
     const line2 = input.find((line, j) => i !== j && oneCharDiff(line1, line));
     if (line2) {
-      return line1.split('').filter((char, index) => line2[index] === char).join('');
+      return line1
+        .split('')
+        .filter((char, index) => line2[index] === char)
+        .join('');
     }
   }
   return null;

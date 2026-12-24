@@ -1,5 +1,6 @@
 const re = /\w+:(\s\w+\s(?<capacity>-?\d+)),(\s\w+\s(?<durability>-?\d+)),(\s\w+\s(?<flavor>-?\d+)),(\s\w+\s(?<texture>-?\d+))/;
-const re2 = /\w+:(\s\w+\s(?<capacity>-?\d+)),(\s\w+\s(?<durability>-?\d+)),(\s\w+\s(?<flavor>-?\d+)),(\s\w+\s(?<texture>-?\d+)),(\s\w+\s(?<calories>-?\d+))/;
+const re2 =
+  /\w+:(\s\w+\s(?<capacity>-?\d+)),(\s\w+\s(?<durability>-?\d+)),(\s\w+\s(?<flavor>-?\d+)),(\s\w+\s(?<texture>-?\d+)),(\s\w+\s(?<calories>-?\d+))/;
 
 export const formatInput = input => input.split('\n');
 
@@ -28,7 +29,10 @@ export const part1 = input => {
         points.set(name, (points.get(name) || 0) + combo[i] * prop);
       });
     });
-    max = Math.max(max, Array.from(points.values()).reduce((acc, point) => acc * Math.max(point, 0), 1));
+    max = Math.max(
+      max,
+      Array.from(points.values()).reduce((acc, point) => acc * Math.max(point, 0), 1),
+    );
   }
   return max;
 };
@@ -46,7 +50,10 @@ export const part2 = input => {
     });
 
     if (points.get('calories') === 500) {
-      max = Math.max(max, Array.from(points.values()).reduce((acc, point) => acc * (point === 500 ? 1 : Math.max(point, 0)), 1));
+      max = Math.max(
+        max,
+        Array.from(points.values()).reduce((acc, point) => acc * (point === 500 ? 1 : Math.max(point, 0)), 1),
+      );
     }
   }
   return max;

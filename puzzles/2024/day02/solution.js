@@ -19,15 +19,16 @@ const countSafeReports = (reports, filterFn = isSafe) => reports.filter(filterFn
 
 export const part1 = input => countSafeReports(input);
 
-export const part2 = input => countSafeReports(input, report => {
-  if (isSafe(report)) {
-    return true;
-  }
-
-  for (let i = 0; i < report.length; i += 1) {
-    if (isSafe(report.toSpliced(i, 1))) {
+export const part2 = input =>
+  countSafeReports(input, report => {
+    if (isSafe(report)) {
       return true;
     }
-  }
-  return false;
-});
+
+    for (let i = 0; i < report.length; i += 1) {
+      if (isSafe(report.toSpliced(i, 1))) {
+        return true;
+      }
+    }
+    return false;
+  });

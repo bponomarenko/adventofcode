@@ -9,26 +9,27 @@ export const formatInput = input => {
   };
 };
 
-const fold = (coords, [axis, index]) => coords
-  .map(([x, y]) => {
-    if (axis === 'y') {
-      if (y === index) {
-        return null;
+const fold = (coords, [axis, index]) =>
+  coords
+    .map(([x, y]) => {
+      if (axis === 'y') {
+        if (y === index) {
+          return null;
+        }
+        if (y > index) {
+          return [x, 2 * index - y];
+        }
+      } else {
+        if (x === index) {
+          return null;
+        }
+        if (x > index) {
+          return [2 * index - x, y];
+        }
       }
-      if (y > index) {
-        return [x, 2 * index - y];
-      }
-    } else {
-      if (x === index) {
-        return null;
-      }
-      if (x > index) {
-        return [2 * index - x, y];
-      }
-    }
-    return [x, y];
-  })
-  .filter(Boolean);
+      return [x, y];
+    })
+    .filter(Boolean);
 
 export const part1 = ({ coords, folds }) => new Set(fold(coords, folds[0]).map(coord => coord.join('='))).size;
 

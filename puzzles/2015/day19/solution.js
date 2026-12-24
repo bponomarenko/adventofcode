@@ -1,9 +1,6 @@
 export const formatInput = input => {
   const [replacements, molecule] = input.split('\n\n');
-  return [
-    replacements.split('\n').map(str => str.split(' => ')),
-    molecule,
-  ];
+  return [replacements.split('\n').map(str => str.split(' => ')), molecule];
 };
 
 export const part1 = ([input, molecule]) => {

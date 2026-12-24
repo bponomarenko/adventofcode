@@ -1,26 +1,27 @@
-export const formatInput = input => input.split(' ').map(value => {
-  const trimmed = value.slice(1, -1);
-  if (trimmed === 'oct') {
-    return v => Number(v).toString(8);
-  }
-  if (trimmed === 'bksp') {
-    return v => (v.length === 1 ? '0' : v.slice(0, -1));
-  }
-  if (trimmed.startsWith('*')) {
-    const num = +trimmed.slice(1);
-    return v => `${v * num}`;
-  }
-  if (trimmed.startsWith('/')) {
-    const num = +trimmed.slice(1);
-    return v => `${Math.floor(v / num)}`;
-  }
-  if (trimmed.includes('->')) {
-    const [a, b] = trimmed.split('->');
-    return v => v.replaceAll(a, b);
-  }
-  const num = +trimmed;
-  return v => `${v === '0' ? '' : v}${num}`;
-});
+export const formatInput = input =>
+  input.split(' ').map(value => {
+    const trimmed = value.slice(1, -1);
+    if (trimmed === 'oct') {
+      return v => Number(v).toString(8);
+    }
+    if (trimmed === 'bksp') {
+      return v => (v.length === 1 ? '0' : v.slice(0, -1));
+    }
+    if (trimmed.startsWith('*')) {
+      const num = +trimmed.slice(1);
+      return v => `${v * num}`;
+    }
+    if (trimmed.startsWith('/')) {
+      const num = +trimmed.slice(1);
+      return v => `${Math.floor(v / num)}`;
+    }
+    if (trimmed.includes('->')) {
+      const [a, b] = trimmed.split('->');
+      return v => v.replaceAll(a, b);
+    }
+    const num = +trimmed;
+    return v => `${v === '0' ? '' : v}${num}`;
+  });
 
 const getPermutationValues = (arr, str, depth, history = new Set()) => {
   let values = new Set();

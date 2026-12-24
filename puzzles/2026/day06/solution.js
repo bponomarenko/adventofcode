@@ -5,13 +5,15 @@ export const formatInput = input => {
     if (!lights.has(+s)) {
       lights.set(+s, []);
     }
-    t.split(',').map(Number).forEach(value => {
-      if (!lights.has(value)) {
-        lights.set(value, []);
-      }
-      lights.get(+s).push(value);
-      lights.get(value).push(+s);
-    });
+    t.split(',')
+      .map(Number)
+      .forEach(value => {
+        if (!lights.has(value)) {
+          lights.set(value, []);
+        }
+        lights.get(+s).push(value);
+        lights.get(value).push(+s);
+      });
   });
   return lights;
 };
@@ -62,13 +64,15 @@ export const part2 = input => {
   const matrix = fillTheMatrix(input).flipGrid();
   let l1;
   let l2026;
-  matrix.forEach((row, y) => row.forEach((l, x) => {
-    if (l === 1) {
-      l1 = [x, y];
-    } else if (l === 2026) {
-      l2026 = [x, y];
-    }
-  }));
+  matrix.forEach((row, y) =>
+    row.forEach((l, x) => {
+      if (l === 1) {
+        l1 = [x, y];
+      } else if (l === 2026) {
+        l2026 = [x, y];
+      }
+    }),
+  );
   const dx = 47 - l1[0];
   const dy = 30 - l1[1];
   return `${l2026[0] + dx},${l2026[1] + dy}`;

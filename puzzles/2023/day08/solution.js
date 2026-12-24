@@ -2,10 +2,12 @@ export const formatInput = input => {
   const [cmd, maps] = input.split('\n\n');
   return [
     cmd.split(''),
-    Object.fromEntries(maps.split('\n').map(line => {
-      const [start, end] = line.split(' = ');
-      return [start, end.slice(1, -1).split(', ')];
-    })),
+    Object.fromEntries(
+      maps.split('\n').map(line => {
+        const [start, end] = line.split(' = ');
+        return [start, end.slice(1, -1).split(', ')];
+      }),
+    ),
   ];
 };
 
@@ -24,7 +26,8 @@ const countSteps = (startNode, cmd, nodes, isFinished) => {
 
 export const part1 = ([cmd, nodes]) => countSteps('AAA', cmd, nodes, node => node === 'ZZZ');
 
-export const part2 = ([cmd, nodes]) => Object.keys(nodes)
-  .filter(node => node.endsWith('A'))
-  .map(node => countSteps(node, cmd, nodes, n => n.endsWith('Z')))
-  .lcm();
+export const part2 = ([cmd, nodes]) =>
+  Object.keys(nodes)
+    .filter(node => node.endsWith('A'))
+    .map(node => countSteps(node, cmd, nodes, n => n.endsWith('Z')))
+    .lcm();

@@ -9,7 +9,10 @@ const findShortestPath = (grid, minDirLength, maxDirLength) => {
   const lastX = grid[0].length - 1;
   const lastY = grid.length - 1;
   const visited = new Set();
-  const queue = new BinaryHeap(state => state.heatLoss, state => state.hash);
+  const queue = new BinaryHeap(
+    state => state.heatLoss,
+    state => state.hash,
+  );
   queue.push({ x: 0, y: 0, heatLoss: 0, hash: '0,0', dirCount: minDirLength });
 
   while (queue.size) {

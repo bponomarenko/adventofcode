@@ -7,15 +7,17 @@ const updateEnergyLevels = input => {
   const limits = input.gridLimits();
   let flashes = 0;
 
-  input.forEach((line, x) => line.forEach((energy, y) => {
-    if (energy === 9) {
-      flashes += 1;
-      adjacent.push(...getAdjacent(x, y, ...limits));
-      line[y] = 0;
-    } else {
-      line[y] = energy + 1;
-    }
-  }));
+  input.forEach((line, x) =>
+    line.forEach((energy, y) => {
+      if (energy === 9) {
+        flashes += 1;
+        adjacent.push(...getAdjacent(x, y, ...limits));
+        line[y] = 0;
+      } else {
+        line[y] = energy + 1;
+      }
+    }),
+  );
 
   while (adjacent.length > 0) {
     const [x, y] = adjacent.shift();

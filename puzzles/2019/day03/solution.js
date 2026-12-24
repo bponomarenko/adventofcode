@@ -33,20 +33,23 @@ export const formatInput = input => {
 
 const getIntersections = (line1, line2) => {
   const res = [];
-  line1.forEach(vec1 => line2.forEach(vec2 => {
-    // if perpendicular
-    if (vec1[2] !== vec2[2]) {
-      const [ver, hor] = vec1[2] === 'v' ? [vec1, vec2] : [vec2, vec1];
-      // if intersect
-      if (ver[0][0] >= Math.min(hor[0][0], hor[1][0])
-        && ver[0][0] <= Math.max(hor[0][0], hor[1][0])
-        && hor[0][1] >= Math.min(ver[0][1], ver[1][1])
-        && hor[0][1] <= Math.max(ver[0][1], ver[1][1])
-      ) {
-        res.push([ver[0][0], hor[0][1]]);
+  line1.forEach(vec1 =>
+    line2.forEach(vec2 => {
+      // if perpendicular
+      if (vec1[2] !== vec2[2]) {
+        const [ver, hor] = vec1[2] === 'v' ? [vec1, vec2] : [vec2, vec1];
+        // if intersect
+        if (
+          ver[0][0] >= Math.min(hor[0][0], hor[1][0]) &&
+          ver[0][0] <= Math.max(hor[0][0], hor[1][0]) &&
+          hor[0][1] >= Math.min(ver[0][1], ver[1][1]) &&
+          hor[0][1] <= Math.max(ver[0][1], ver[1][1])
+        ) {
+          res.push([ver[0][0], hor[0][1]]);
+        }
       }
-    }
-  }));
+    }),
+  );
   return res;
 };
 
@@ -63,10 +66,10 @@ const getLineDistance = (line, intersection) => {
   let traveled = 0;
   let i = 0;
   while (
-    Math.min(line[i][0][0], line[i][1][0]) > intersection[0]
-    || Math.max(line[i][0][0], line[i][1][0]) < intersection[0]
-    || Math.min(line[i][0][1], line[i][1][1]) > intersection[1]
-    || Math.max(line[i][0][1], line[i][1][1]) < intersection[1]
+    Math.min(line[i][0][0], line[i][1][0]) > intersection[0] ||
+    Math.max(line[i][0][0], line[i][1][0]) < intersection[0] ||
+    Math.min(line[i][0][1], line[i][1][1]) > intersection[1] ||
+    Math.max(line[i][0][1], line[i][1][1]) < intersection[1]
   ) {
     const [start, end] = line[i];
     traveled += getManhattanDistance(start, end);

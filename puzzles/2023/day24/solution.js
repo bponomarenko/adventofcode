@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(row => {
-  const [pos, vel] = row.split(' @ ').map(part => part.split(', ').map(BigInt));
-  return { pos, vel };
-});
+export const formatInput = input =>
+  input.split('\n').map(row => {
+    const [pos, vel] = row.split(' @ ').map(part => part.split(', ').map(BigInt));
+    return { pos, vel };
+  });
 
 export const part1 = (input, isTest) => {
   const min = isTest ? 7 : 200000000000000;
@@ -92,5 +93,7 @@ export const part2 = input => {
       results.set(result, results.get(result) + 1);
     }
   }
-  return Array.from(results.entries()).sort(([, c1], [, c2]) => c2 - c1)[0][0].toString();
+  return Array.from(results.entries())
+    .sort(([, c1], [, c2]) => c2 - c1)[0][0]
+    .toString();
 };

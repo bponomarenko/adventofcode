@@ -1,4 +1,8 @@
-export const formatInput = input => input.split('').map(char => parseInt(char, 16).toString(2).padStart(4, '0')).join('');
+export const formatInput = input =>
+  input
+    .split('')
+    .map(char => parseInt(char, 16).toString(2).padStart(4, '0'))
+    .join('');
 
 const parsePackets = bits => {
   // will contain parsed packets

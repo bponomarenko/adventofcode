@@ -1,7 +1,8 @@
-export const formatInput = input => input.split('\n').map(range => {
-  const [min, max] = range.split('-');
-  return [+min, +max];
-});
+export const formatInput = input =>
+  input.split('\n').map(range => {
+    const [min, max] = range.split('-');
+    return [+min, +max];
+  });
 
 export const part1 = input => {
   let num = 0;

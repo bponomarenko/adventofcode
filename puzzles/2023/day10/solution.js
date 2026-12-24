@@ -22,10 +22,12 @@ export const formatInput = input => {
       start = [x, y];
 
       const adjacent = Object.fromEntries(Object.keys(oppositeDirs).map(dir => [dir, getRelativeCoord(x, y, dir)]));
-      [grid[y][x]] = Object.entries(connections).find(([, steps]) => steps.every(step => {
-        const [ax, ay] = adjacent[step];
-        return connections[grid[ay][ax]].includes(oppositeDirs[step]);
-      }));
+      [grid[y][x]] = Object.entries(connections).find(([, steps]) =>
+        steps.every(step => {
+          const [ax, ay] = adjacent[step];
+          return connections[grid[ay][ax]].includes(oppositeDirs[step]);
+        }),
+      );
     }
   });
   return { grid, start };
@@ -53,12 +55,8 @@ export const part2 = ({ grid, start }) => {
   // Expand grid, so we can reach to any enclosed outer points
   const expandedWidth = grid[0].length * 2 + 1;
   const expandedHeigth = grid.length * 2 + 1;
-  const expandedGrid = Array.from(
-    new Array(expandedHeigth),
-    (_, y) => Array.from(
-      new Array(expandedWidth),
-      (__, x) => (x % 2 === 0 || y % 2 === 0 ? '.' : grid[(y - 1) / 2][(x - 1) / 2]),
-    ),
+  const expandedGrid = Array.from(new Array(expandedHeigth), (_, y) =>
+    Array.from(new Array(expandedWidth), (__, x) => (x % 2 === 0 || y % 2 === 0 ? '.' : grid[(y - 1) / 2][(x - 1) / 2])),
   );
 
   // Complete pipes loop by filling missing pipes after the expansion
@@ -86,7 +84,10 @@ export const part2 = ({ grid, start }) => {
   // Find all outer tiles
   queue = [[[0, 0], '0,0']];
   const outer = new Set(visited); // outer tiles would also include the pipe itself
-  const limits = [[0, expandedWidth - 1], [0, expandedHeigth - 1]];
+  const limits = [
+    [0, expandedWidth - 1],
+    [0, expandedHeigth - 1],
+  ];
 
   while (queue.length > 0) {
     const [[x, y], hash] = queue.pop();
@@ -101,8 +102,10 @@ export const part2 = ({ grid, start }) => {
   }
 
   // Go through the original grid and check for every point if it is inner or outer based on the expanded grid data
-  return grid.sum((line, y) => line.sum((_, x) => {
-    const hash = `${x * 2 + 1},${y * 2 + 1}`;
-    return (outer.has(hash) ? 0 : 1);
-  }));
+  return grid.sum((line, y) =>
+    line.sum((_, x) => {
+      const hash = `${x * 2 + 1},${y * 2 + 1}`;
+      return outer.has(hash) ? 0 : 1;
+    }),
+  );
 };

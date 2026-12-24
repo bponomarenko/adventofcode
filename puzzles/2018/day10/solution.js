@@ -1,9 +1,10 @@
 const lineRegex = /^position=<(.*),(.*)> velocity=<(.*),(.*)>$/;
 
-export const formatInput = input => input.split('\n').map(line => {
-  const [, x, y, xv, yv] = line.match(lineRegex);
-  return [+x.trim(), +y.trim(), +xv.trim(), +yv.trim()];
-});
+export const formatInput = input =>
+  input.split('\n').map(line => {
+    const [, x, y, xv, yv] = line.match(lineRegex);
+    return [+x.trim(), +y.trim(), +xv.trim(), +yv.trim()];
+  });
 
 const getWindow = points => {
   let window = [
@@ -13,12 +14,7 @@ const getWindow = points => {
     Infinity, // minY
   ];
   points.forEach(([x, y]) => {
-    window = [
-      Math.max(window[0], x),
-      Math.min(window[1], x),
-      Math.max(window[2], y),
-      Math.min(window[3], y),
-    ];
+    window = [Math.max(window[0], x), Math.min(window[1], x), Math.max(window[2], y), Math.min(window[3], y)];
   });
   return window;
 };

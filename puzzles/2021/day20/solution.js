@@ -7,11 +7,7 @@ export const formatInput = input => {
 
 const expand = image => {
   const newSize = image.length + 2;
-  return [
-    new Array(newSize).fill(0),
-    ...image.map(line => [0, ...line, 0]),
-    new Array(newSize).fill(0),
-  ];
+  return [new Array(newSize).fill(0), ...image.map(line => [0, ...line, 0]), new Array(newSize).fill(0)];
 };
 
 const getPixelValue = (image, x, y, algorithm, placeholder) => {

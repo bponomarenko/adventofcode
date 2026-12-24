@@ -2,25 +2,32 @@ import { getRelativeCoord } from '../../utils/grid.js';
 
 export const formatInput = input => input.toGrid();
 
-const countPrintTime = grid => grid.map((row, y) => row.map((tile, x) => {
-  const factor = 1 + y + x * 1000;
-  switch (tile) {
-    case '|':
-      return 2 * factor;
-    case '-':
-      return 3 * factor;
-    case 'F':
-      return 5 * factor;
-    case '7':
-      return 7 * factor;
-    case 'L':
-      return 11 * factor;
-    case 'J':
-      return 13 * factor;
-    default:
-      return 0;
-  }
-}).sum()).sum();
+const countPrintTime = grid =>
+  grid
+    .map((row, y) =>
+      row
+        .map((tile, x) => {
+          const factor = 1 + y + x * 1000;
+          switch (tile) {
+            case '|':
+              return 2 * factor;
+            case '-':
+              return 3 * factor;
+            case 'F':
+              return 5 * factor;
+            case '7':
+              return 7 * factor;
+            case 'L':
+              return 11 * factor;
+            case 'J':
+              return 13 * factor;
+            default:
+              return 0;
+          }
+        })
+        .sum(),
+    )
+    .sum();
 
 const dirs = ['n', 's', 'e', 'w'];
 const left = new Set(['-', 'F', 'L']);
@@ -34,10 +41,12 @@ const deduceConns = (grid, x, y, withDot) => {
     return withDot ? cond || value === '.' : cond;
   };
 
-  const adj = Object.fromEntries(dirs.map(dir => {
-    const [xd, yd] = getRelativeCoord(x, y, dir);
-    return [dir, grid[yd]?.[xd]];
-  }));
+  const adj = Object.fromEntries(
+    dirs.map(dir => {
+      const [xd, yd] = getRelativeCoord(x, y, dir);
+      return [dir, grid[yd]?.[xd]];
+    }),
+  );
 
   const conns = [];
   if (check(top, adj.n) && check(bottom, adj.s) && !left.has(adj.w) && !right.has(adj.e)) {
@@ -74,11 +83,11 @@ const partialDeduce = (grid, log) => {
         }
 
         let conns = deduceConns(grid, x, y);
-        if ((x === 7 && y === 0) || (x === 6 && y === 1)) log?.('A', x, y, conns)
+        if ((x === 7 && y === 0) || (x === 6 && y === 1)) log?.('A', x, y, conns);
         if (conns.length === 0) {
           conns = deduceConns(grid, x, y, true);
         }
-        if ((x === 7 && y === 0) || (x === 6 && y === 1)) log?.('B', x, y, conns)
+        if ((x === 7 && y === 0) || (x === 6 && y === 1)) log?.('B', x, y, conns);
 
         if (conns.length === 1) {
           grid[y][x] = conns[0];
@@ -111,7 +120,7 @@ const getNextDir = (dir, tile) => {
   }
 };
 
-const hasLoops = (grid) => {
+const hasLoops = grid => {
   const visited = new Set();
   for (let y = 0; y < grid.height; y += 1) {
     for (let x = 0; x < grid.width; x += 1) {
@@ -126,12 +135,13 @@ const hasLoops = (grid) => {
       }
       visited.add(hash);
 
-      let dir = left.has(tile) ? 'e' : (top.has(tile) ? 's' : null);
+      // oxlint-disable-next-line no-nested-ternary
+      let dir = left.has(tile) ? 'e' : top.has(tile) ? 's' : null;
       if (!dir) {
         continue;
       }
       let [dx, dy] = [x, y];
-      const path = new Set([hash])
+      const path = new Set([hash]);
       while (tile !== '.' && tile !== '#') {
         [dx, dy] = getRelativeCoord(dx, dy, dir);
         hash = `${dx},${dy}`;
@@ -141,15 +151,15 @@ const hasLoops = (grid) => {
         if (visited.has(hash)) {
           break;
         }
-        visited.add(hash)
-        path.add(hash)
+        visited.add(hash);
+        path.add(hash);
         tile = grid[dy][dx];
         dir = getNextDir(dir, tile);
       }
     }
   }
   return false;
-}
+};
 
 const secondaryPartialDeduce = grid => {
   let updated;

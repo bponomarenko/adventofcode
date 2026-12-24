@@ -6,13 +6,15 @@ const findMinDistance = (input, returnToStart) => {
   const visitPoints = new Map();
 
   // Map input to a grid
-  const grid = input.map((line, x) => line.map((char, y) => {
-    if (char !== '#' && char !== '.') {
-      visitPoints.set(char, [x, y]);
-      return 1;
-    }
-    return char === '#' ? 0 : 1;
-  }));
+  const grid = input.map((line, x) =>
+    line.map((char, y) => {
+      if (char !== '#' && char !== '.') {
+        visitPoints.set(char, [x, y]);
+        return 1;
+      }
+      return char === '#' ? 0 : 1;
+    }),
+  );
 
   const distances = new Map();
 

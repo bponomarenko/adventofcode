@@ -12,7 +12,8 @@ export const part1 = input => {
     } else {
       const { index, value } = memRegex.exec(line).groups;
       const valueBin = (+value).toString(2).split('').reverse();
-      const newValueBin = mask.split('')
+      const newValueBin = mask
+        .split('')
         .reverse()
         .map((maskBit, i) => (maskBit === 'X' ? (valueBin[i] ?? '0') : maskBit))
         .reverse()
@@ -45,7 +46,8 @@ export const part2 = input => {
     } else {
       const { index, value } = memRegex.exec(line).groups;
       const indexBin = (+index).toString(2).split('').reverse();
-      const newIndexBin = mask.split('')
+      const newIndexBin = mask
+        .split('')
         .reverse()
         .map((maskBit, i) => (maskBit === '0' ? (indexBin[i] ?? '0') : maskBit))
         .reverse()

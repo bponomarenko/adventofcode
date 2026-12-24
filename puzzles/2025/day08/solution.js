@@ -45,10 +45,14 @@ const connectBoxes = (input, limit) => {
   return [circuits, firstMerger];
 };
 
-export const part1 = (input, isTest) => connectBoxes(input, isTest ? 10 : 1000)[0]
-  .map(c => c.size)
-  .sort((s1, s2) => s2 - s1)
-  .slice(0, 3)
-  .mul();
+export const part1 = (input, isTest) =>
+  connectBoxes(input, isTest ? 10 : 1000)[0]
+    .map(c => c.size)
+    .sort((s1, s2) => s2 - s1)
+    .slice(0, 3)
+    .mul();
 
-export const part2 = input => connectBoxes(input)[1].map(line => line.split('-')[0]).mul();
+export const part2 = input =>
+  connectBoxes(input)[1]
+    .map(line => line.split('-')[0])
+    .mul();

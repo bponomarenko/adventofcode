@@ -28,7 +28,7 @@ const runMonad = (startingZ, i, reverse = false) => {
     // for the negative numbers in the "dx" array) or second part of equation would be 0 (which would happen when
     // it multiplied by 0 from the "x" register).
     if (dx[i] >= 0 || x === 0) {
-      const z = (roundedZ * ((25 * x) + 1) + (input + dy[i]) * x);
+      const z = roundedZ * (25 * x + 1) + (input + dy[i]) * x;
 
       if (i === 13) {
         // Last item – check result
@@ -36,10 +36,10 @@ const runMonad = (startingZ, i, reverse = false) => {
           return [input];
         }
       } else {
-      // Find nested values recursively
+        // Find nested values recursively
         const modelNumber = runMonad(z, i + 1, reverse);
         if (modelNumber) {
-        // Assemble full model number
+          // Assemble full model number
           return [input, ...modelNumber];
         }
       }
