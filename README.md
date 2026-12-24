@@ -7,15 +7,15 @@ Small project to keep all my solutions for the Advent of Code[^aoc] puzzles and 
 
 Automation framework consists of CLI with the following commands:
 
-* 🏗 `aoc init` scaffolds files with boilerplate code for your solution, as well as downloads puzzle input from the AOC website
-* 💡 `aoc solve` executes your solution and displays the result. It also supports the following sub-commands in the watch mode:
-  * press `s` to submit the answer
-  * press `r` to re-run current solution
-  * press `c` to toggle between part 1 and part 2
-  * press `q` to quit
-* 💾 `aoc test` adds test case to validate solution against
-* 🔌 `aoc validate` validates current solution against all configured test cases. In the watch mode it supports `r`, `c` and `q` sub-commands, same as `aoc solve`
-* 🎁 `aoc easter-egg` would generate a link to the hidden text on the page (link would only work in the [Google Chrome v90+](https://blog.google/products/chrome/more-helpful-chrome-throughout-your-workday/))
+- 🏗 `aoc init` scaffolds files with boilerplate code for your solution, as well as downloads puzzle input from the AOC website
+- 💡 `aoc solve` executes your solution and displays the result. It also supports the following sub-commands in the watch mode:
+  - press `s` to submit the answer
+  - press `r` to re-run current solution
+  - press `c` to toggle between part 1 and part 2
+  - press `q` to quit
+- 💾 `aoc test` adds test case to validate solution against
+- 🔌 `aoc validate` validates current solution against all configured test cases. In the watch mode it supports `r`, `c` and `q` sub-commands, same as `aoc solve`
+- 🎁 `aoc easter-egg` would generate a link to the hidden text on the page (link would only work in the [Google Chrome v90+](https://blog.google/products/chrome/more-helpful-chrome-throughout-your-workday/))
 
 You can check all possible options and configurations for the `aoc` CLI by running `aoc -h`.
 
@@ -26,6 +26,15 @@ Requires Node.js 22.22.2+, 24.15.0+, or 26+ (the versions supported by jsdom). N
 1. Run `npm install` to install project dependencies.
 1. Run `npm link` to add project's bin folder to your user's path, so that you can run CLI by `aoc` name from terminal. Alternatively you'll be able to use CLI by running `node ./bin/index.js ...`.
 1. Configure AOC website session cookie (see Configuration section below).
+
+### Linting and formatting
+
+Run these commands from the project root:
+
+- `pnpm lint` runs Oxlint and applies safe lint fixes.
+- `pnpm lint:check` checks lint rules without changing files.
+- `pnpm format` formats files with Oxfmt.
+- `pnpm format:check` checks formatting without changing files.
 
 ### Configuration
 
